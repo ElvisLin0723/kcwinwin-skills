@@ -1,0 +1,12 @@
+{
+  "name": "kcwinwin",
+  "version": "1.0.0",
+  "description": "KCWinWin × Elvis AI 電商內容實戰班 — 64 個 Skills，涵蓋個人品牌、創意企劃、貼文限動、腳本分鏡、AI 影片（Higgsfield）、AI 生圖（GPT Image）、聲音克隆、FB/IG 廣告、教練模式、品質管理。",
+  "author": {
+    "name": "Elvis the Creative",
+    "url": "https://github.com/ElvisLin0723"
+  },
+  "homepage": "https://github.com/ElvisLin0723/kcwinwin-skills",
+  "license": "MIT",
+  "keywords": ["kcwinwin", "ecommerce", "content-marketing", "ugc", "higgsfield", "social-media"]
+}

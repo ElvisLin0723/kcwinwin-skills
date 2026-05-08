@@ -1,0 +1,21 @@
+{
+  "name": "kcwinwin-skills",
+  "owner": {
+    "name": "Elvis the Creative",
+    "url": "https://github.com/ElvisLin0723"
+  },
+  "metadata": {
+    "description": "KCWinWin × Elvis AI 電商內容實戰班 — 64 個 Claude Skills 一鍵安裝包",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "kcwinwin",
+      "source": "./plugins/kcwinwin",
+      "description": "KCWinWin AI 電商內容實戰班全部 Skills（品牌、企劃、貼文、腳本、影片、生圖、聲音、廣告、教練、品管、檔案處理）",
+      "version": "1.0.0",
+      "category": "content-creation",
+      "keywords": ["kcwinwin", "elvis", "ecommerce", "content", "marketing", "ugc"]
+    }
+  ]
+}
