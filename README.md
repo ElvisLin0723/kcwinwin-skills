@@ -1,6 +1,12 @@
-# KCWinWin × Elvis AI 電商內容實戰班 — Skills 一鍵安裝包
+# KCWinWin × Elvis AI 電商內容實戰班 — Skills 一鍵安裝包 · v13
 
-> 把 Elvis 的整個 Claude 大腦（**64 個 Skills + 12 份資料庫模板 + 5 份個人品牌工具 + Custom Instructions**）一次裝到你的 Claude，從此不用一個一個拖檔。
+> 把 Elvis 的整個 Claude 大腦（**68 個 Skills + 12 份資料庫模板 + 5 份個人品牌工具 + Custom Instructions**）一次裝到你的 Claude，從此不用一個一個拖檔。
+
+> **v13 更新（2026-05-09）**
+> - **新增 4 個核心 Skill**：`knowledge-builder-master` / `scene-multiplier` / `lipsync-quote` / `style-installer`
+> - **校正** `reels-90s-builder` + `product-multi-style-ads` 對齊真實 Higgsfield MCP schema
+>   （`nano_banana_pro` / `gpt_image_2` / `kling_2_6_lipsync` / `seedance_2_0` 取代過時的 `marketing_studio_image` / `wan_2_7` / `nano_banana_2`）
+> - 對應全新 **v13 講義**（27 頁分頁式 HTML，A 組 10 + B 組 10 + C 組 10 = 32 張素材庫地基）
 
 ---
 
@@ -8,12 +14,21 @@
 
 | 內容 | 數量 | 路徑 |
 |------|------|------|
-| Claude Skills（可啟動工具） | **64** | `plugins/kcwinwin/skills/` |
+| Claude Skills（可啟動工具） | **68** | `plugins/kcwinwin/skills/` |
 | Claude.ai 用資源（攤平好拖） | 全部 | `claude-app/` |
 | 資料庫模板（要填空） | 12 | `claude-app/01_資料庫_12份模板/` |
 | 個人品牌建立工具 | 5 | `claude-app/00_先填這個_個人品牌建立工具/` |
 | Custom Instructions | 1 | `claude-app/custom-instructions.txt` |
 | 設計參考文件 | 8 | `claude-app/99_設計參考文件/` |
+
+### v13 新增的 4 個 Skill
+
+| Skill name（啟動指令） | 用途 | 對應講義頁 |
+|---|---|---|
+| `knowledge-builder-master` | 萬用 Knowledge 吸收（過去貼文 / 客戶 LINE / 廠商 DM / 競品截圖一次餵） | PART 1.3 |
+| `style-installer` | 10 風格挑 1 一句話安裝（5 分鐘新手版，取代 visual-style-explorer 的 30 分鐘 Pinterest 反向工程） | PART 1.5 |
+| `scene-multiplier` | 1+1 → 20 張素材包（A 組人+產品 10 + B 組純人 10，nano_banana_pro 雙 reference） | PART 2.2 / 2.3 |
+| `lipsync-quote` | 5-12 字短金句對嘴限動 5-8 秒（kling_2_6_lipsync） | PART 3.5 |
 
 ---
 

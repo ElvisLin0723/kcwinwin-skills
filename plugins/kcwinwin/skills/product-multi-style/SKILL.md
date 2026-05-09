@@ -1,9 +1,9 @@
 ---
 name: product-multi-style-ads
-description: v11.1 核心 Skill — 用 1 張產品照產 10 種風格廣告圖。先問 Claude 風格適配 → Claude 推薦 → 學員選 → 並行產 4 張變體。對應 PART 3.6 章節。所有產品廣告圖需求都走這個流程，避免學員盲目套模板浪費 credit。
+description: ⭐⭐ v13 廣告圖工作流 — 用 1 張產品照（M02）產 10 種風格廣告圖（M23–M32）。先問 Claude 適配審查 → Claude 推薦 → 學員選 → 並行產 4 變體。形象照走 nano_banana_pro / 含中文文字介紹圖走 gpt_image_2。對應講義 PART 2.4。所有產品廣告圖需求都走這個流程，避免學員盲目套模板浪費 credit。
 ---
 
-# Product Multi-Style Ads · v11.1 廣告圖工作流 ⭐⭐
+# Product Multi-Style Ads · v13 廣告圖工作流 ⭐⭐
 
 ## 觸發時機
 
@@ -11,16 +11,19 @@ description: v11.1 核心 Skill — 用 1 張產品照產 10 種風格廣告圖�
 - 學員給「我想拍 X 風格的產品圖」
 - 學員問「我這個產品適合什麼風格」「廣告圖該怎麼做」
 
-## 核心鐵則（v11.1 實測）
+## 核心鐵則（v13 實測 — 對齊真實 MCP schema）
 
 ```
-🎯 模型分流（v11.1 重大新增）:
-✅ 「形象照」(純場景 / 無文字) → marketing_studio_image (Higgsfield 一致性最強)
-✅ 「介紹圖」(含中文標題/賣點/CTA文字) → gpt_image_2 (OpenAI 4K 文字渲染最強)
+🎯 模型分流（v13）:
+✅ 「形象照」(純場景 / 無文字) → nano_banana_pro
+   理由：多 reference 鎖產品形狀 + 印字最強（文獻：14 objects fidelity）
+✅ 「介紹圖」(含中文標題/賣點/CTA文字) → gpt_image_2
+   理由：OpenAI 中文文字渲染最強，4K 高解析
 
 ✅ 流程：先問 Claude 適配 → Claude 推薦 → 學員選 → 產 4 張變體
-❌ 不用 nano_banana_2 對「產品形狀+印字鎖一致」較弱
-❌ 不用 soul_2 (Bug #5)
+❌ 不用 marketing_studio_image（v11.1 假工具名，實際 MCP 沒這個 model_id）
+❌ 不用 nano_banana_2 對形狀鎖較弱（已用 nano_banana_pro 取代）
+❌ 不用 soul_2（enhance_prompt server 強制改寫）
 ❌ 學員不要直接套 A01-A10 模板自己挑（Vibe 不匹配 = 浪費 credit）
 ```
 
@@ -28,7 +31,7 @@ description: v11.1 核心 Skill — 用 1 張產品照產 10 種風格廣告圖�
 
 | 類型 | 用途 | 模型 | 特徵 |
 |---|---|---|---|
-| **形象照** | 官網主圖 / 蝦皮列表 / IG 限動氛圍 / 主視覺 | `marketing_studio_image` | 純場景 + 產品，**沒有文字疊加** |
+| **形象照** | 官網主圖 / 蝦皮列表 / IG 限動氛圍 / 主視覺 | `nano_banana_pro` | 純場景 + 產品，**沒有文字疊加** |
 | **介紹圖** | FB 廣告 / IG 賣點輪播 / 電商頁 / EDM | `gpt_image_2` | **必含中文文字**：標題 + 賣點 + CTA |
 
 **判斷流程**：學員給需求 → Claude 判斷哪一類 → 自動選對模型 → 跑 4 張變體
@@ -69,31 +72,35 @@ Claude 回：
 
 學員回：「就 A03 + A04 主力 + A02b 補充」
 
-### Step 2 · Claude 自動產 4 張變體
+### Step 2 · Claude 自動產 4 張變體（v13 真實 schema）
 
 ```python
-generate_image({
-  model: "marketing_studio_image",
-  aspect_ratio: "1:1",  # 或 4:5 / 9:16 / 16:9 看用途
-  count: 4,  # 一次 4 張變體
-  medias: [{role: "image", value: 真實產品照 media_id}],
-  prompt: f"""【風格】{所選風格}
-  
+generate_image(
+  model_id="nano_banana_pro",   # 形象照走這個
+  # 介紹圖（含中文文字）改 model_id="gpt_image_2"
+  image_url=[M02_url],          # 從素材庫對照表抓真實產品照 URL
+  aspect_ratio="1:1",           # 或 4:5 / 9:16 / 16:9 看用途
+  quality="1080p",
+  enhance_prompt=False,
+  variants=4,
+  prompt=f"""【風格】{所選風格}
+
   【場景元素】
   - 主要表面：{表面}
   - 環繞配件：{配件}
   - 光線方向 + 色溫：{光線}
   - 額外氛圍：{氛圍}
-  
+
   【產品鎖定】
   CRITICAL: product shape, color, printed text IDENTICAL to reference.
-  
+  Preserve "{產品印字}" exactly — do not redesign or translate.
+
   【攝影風格】
   Premium product photography, sharp focus on product.
   Composition: product 40-60% of frame.
   {雜誌名} editorial mood.
-  """
-})
+  """,
+)
 ```
 
 ### Step 3 · 學員選 1 張 + 不滿意的話講話重生
@@ -110,12 +117,15 @@ generate_image({
 3:4   → 蝦皮列表頁 / 直幅文宣
 ```
 
-## 預期成本
+## 預期成本（v13 估算）
 
 ```
-每張 1k 解析度 = 8-12 credit
-4 張變體一批 = 32-48 credit ≈ NTD 50-75
-10 種風格全跑 1 套（40 張）= 320-480 credit ≈ NTD 480-720
+nano_banana_pro 1080p 一張 = 10-15 credit
+4 變體一批 = 40-60 credit ≈ NTD 60-100
+10 風格全跑 1 套（40 張）= 400-600 credit ≈ NTD 600-1000
+
+gpt_image_2 1080p 一張（含中文文字）= 15-20 credit
+4 變體一批 = 60-80 credit ≈ NTD 90-130
 ```
 
 比一次攝影棚（NTD 8,000-30,000）省 90-95% 成本。

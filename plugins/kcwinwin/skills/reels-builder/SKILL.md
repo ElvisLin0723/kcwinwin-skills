@@ -1,9 +1,9 @@
 ---
 name: reels-90s-builder
-description: v11.1 核心 Skill — 真人錄音 + WAN 2.7 自動產 8/15/30/60/90 秒對嘴 Reels。學員只做 2 件事「講主題 + 唸錄音」，Skill 自動切段 + 並行生圖 + 對嘴 + ffmpeg 串接。所有 Reels / 限動對嘴影片都走這個流程。
+description: ⭐⭐ v13 核心對嘴工作流 — 真人錄音 + nano_banana_pro 鎖臉 + kling_2_6_lipsync 對嘴 → 自動產 8/15/30/60/90 秒對嘴 Reels。學員只做 2 件事「講主題 + 唸錄音」，Skill 自動切段（ffmpeg）+ 並行生 start_image + 對嘴 + concat 串接。所有 Reels / 限動對嘴影片都走這個流程。
 ---
 
-# Reels 90s Builder · v11.1 核心對嘴工作流 ⭐⭐
+# Reels 90s Builder · v13 核心對嘴工作流 ⭐⭐
 
 ## 觸發時機
 
@@ -11,20 +11,27 @@ description: v11.1 核心 Skill — 真人錄音 + WAN 2.7 自動產 8/15/30/60/
 - 學員給「主題 + 時長」要做敘事性影片
 - 學員丟錄音檔到對話 + 講要做 Reels
 
-## 核心鐵則（v11.1 實測修正）
+## 核心鐵則（v13 實測 — 對齊真實 MCP schema）
 
 ```
-✅ 主路線 = WAN 2.7 + marketing_studio_image + 真人錄音
-❌ 不用 Speak 2.0 / 聲音克隆（v11.1 已棄用，改真人直錄）
-❌ 不用 Soul 2.0（Bug #5 enhance 改寫）
+✅ 主路線（v13）：
+   start_image  → generate_image, model_id=nano_banana_pro
+                  image_url=[M01, M02 雙 ref]
+   對嘴影片     → generate_speech_video, model_id=kling_2_6_lipsync
+                  image_url=start_image_url, audio_url=錄音_url
+
+❌ 不用 Speak 2.0 / 聲音克隆（改真人直錄，信任感強 5×）
+❌ 不用 soul_2 對嘴（enhance_prompt server 強制改寫年齡）
+❌ 不用 wan_2_7（v11.1 寫的版本未上線；當前對嘴主推 kling_2_6_lipsync）
 
 🚨 模型規格實測上限：
-- WAN 2.7：duration max 15s / medias max 2（start+audio 對嘴 OR start+end Multi-shot 二選一）
-- Kling 3.0：duration max 15s / medias max 2 / 沒 audio role（無對嘴）
-- Marketing Studio：max 15s / generate_audio 是 AI TTS（不是真人）
+- kling_2_6_lipsync：duration max 15s，短句 + 句尾停頓嘴型最自然
+- kling_3_0：duration max 15s，無 audio role（純動作非對嘴）
+- seedance_2_0：duration max 15s（Marketing Studio 底層）
+- 所有模型 max 15s
 
 → 整個 Higgsfield 沒有單一指令能產 >15s 對嘴影片
-→ 30/60/90 秒 = 必切段並行 + ffmpeg 串接
+→ 30/60/90 秒 = 切段並行 + ffmpeg concat
 ```
 
 ## 學員體驗（只做 2 件事）
@@ -71,49 +78,49 @@ ffmpeg -i voice_v1.m4a -ss 45 -t 15 -ar 44100 -ac 1 -b:a 128k seg4.mp3
 
 ⚠️ 切點要在「停頓處」不在「字中間」。Claude 寫腳本時就要對應切點設計。
 
-### Step 5 · 並行產 N 個 start_image
+### Step 5 · 並行產 N 個 start_image（v13 真實 schema）
 
 ```python
 for i in 1..N:
-  generate_image({
-    model: "marketing_studio_image",
-    aspect_ratio: "9:16",
-    medias: [
-      {role: "image", value: M01_Avatar_job_id},
-      {role: "image", value: 真實產品照_media_id}
+  generate_image(
+    model_id="nano_banana_pro",   # v13 主推：多 reference 鎖臉+產品最強
+    image_url=[
+      M01_url,        # 從素材庫對照表抓
+      M02_url,        # 雙 reference
     ],
-    prompt: f"""[該段場景描述] + 50/50 拍攝感
+    prompt=f"""[該段場景描述] + 50/50 拍攝感
     iPhone selfie aesthetic, FULL DEPTH OF FIELD, natural daylight,
     casual handheld. NOT cinematic, NOT studio.
-    CRITICAL: face/cardigan/product IDENTICAL to references."""
-  })
+    CRITICAL: face IDENTICAL to reference 1, product shape/color/printed
+    text IDENTICAL to reference 2.""",
+    aspect_ratio="9:16",
+    quality="1080p",
+    enhance_prompt=False,   # 避免 model 改寫年齡
+  )
 ```
 
 ⚠️ rate limit 8 concurrent — N ≤ 8 才能完全並行；N > 8 分批送。
 
-### Step 6 · 上傳 N 個音檔段 + 並行產 N 個 wan2_7 對嘴段
+### Step 6 · 上傳 N 個音檔段 + 並行產 N 個對嘴段（v13 真實 schema）
 
 ```python
-# 上傳每段音檔
+# 上傳每段音檔（v13：MCP 統一用 upload_image，audio 也走這個）
 for seg_audio in [seg1.mp3, seg2.mp3, ...]:
-  media_upload + curl PUT + media_confirm(type="audio")
-  → 取得 audio_media_id
+  audio_url = upload_image(seg_audio)   # 回傳 hosted URL
 
-# 並行送 wan2_7
+# 並行送 generate_speech_video
 for i in 1..N:
-  generate_video({
-    model: "wan2_7",
-    aspect_ratio: "9:16",
-    duration: 15,
-    medias: [
-      {role: "start_image", value: 對應 start_image_job_id},
-      {role: "audio", value: 對應 audio_media_id}
-    ],
-    prompt: f"""[該段情緒 + 動作描述]
-    Lips move naturally in sync with audio.
+  generate_speech_video(
+    model_id="kling_2_6_lipsync",   # v13 對嘴主推
+    image_url=start_image_url[i],   # 對應 Step 5 的 start_image
+    audio_url=audio_url[i],         # 對應切好的音檔段
+    aspect_ratio="9:16",
+    duration=該段音檔長度（≤15s）,
+    prompt=f"""[該段情緒 + 動作描述]
+    Subject lip-sync naturally to the audio.
     Slight handheld iPhone shake.
-    CRITICAL: face/cardigan/product IDENTICAL to start_image."""
-  })
+    Keep face / hair / clothing / product IDENTICAL to start_image.""",
+  )
 ```
 
 ### Step 7 · ffmpeg 串接 N 段 → 成片
@@ -131,14 +138,14 @@ ffmpeg -f concat -safe 0 -i concat.txt -c:v libx264 -c:a aac final.mp4
 
 直接顯示 final.mp4 在對話內。
 
-## 預期成本（每支 Reels）
+## 預期成本（每支 Reels · v13 估算）
 
-| 時長 | 段數 | start_image 成本 | wan2_7 成本 | 總計 (credit) | NTD |
+| 時長 | 段數 | start_image (nano_banana_pro) | 對嘴 (kling_2_6_lipsync) | 總計 (credit) | NTD |
 |---|---|---|---|---|---|
-| 8-15s | 1 | 8-12 | 30-45 | 40-60 | 60-100 |
-| 30s | 2 | 16-24 | 60-90 | 80-115 | 120-180 |
-| 60s | 4 | 32-48 | 120-180 | 150-230 | 230-350 |
-| 90s | 6 | 48-72 | 180-270 | 230-340 | 350-510 |
+| 8-15s | 1 | 10-15 | 30-50 | 40-65 | 60-100 |
+| 30s | 2 | 20-30 | 60-100 | 80-130 | 120-200 |
+| 60s | 4 | 40-60 | 120-200 | 160-260 | 240-400 |
+| 90s | 6 | 60-90 | 180-300 | 240-390 | 360-580 |
 
 ## 限動對嘴版（同流程不同時長）
 
