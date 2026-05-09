@@ -1,0 +1,1367 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 電商內容創作實戰班 v13 · ViralArc × KCWinWin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script>
+  // Print readiness signal: set body[data-fonts-ready] when all webfonts loaded
+  document.addEventListener('DOMContentLoaded',()=>{
+    if(document.fonts && document.fonts.ready){
+      document.fonts.ready.then(()=>{document.body.setAttribute('data-fonts-ready','1');});
+    } else { document.body.setAttribute('data-fonts-ready','1'); }
+  });
+</script>
+<style>
+:root{
+  --sky:#6ED0EE; --deep:#3BA8D0; --ink:#0F2A38; --mute:#5A7785;
+  --bg:#F4FBFE; --paper:#FFFFFF; --line:#D6EAF2;
+  --accent:#FF8A3D; --ok:#22A06B; --warn:#E8B931;
+  --code-bg:#0F2A38; --code-text:#E6F4FA; --code-key:#6ED0EE; --code-str:#FFCB7B;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei","Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);scroll-behavior:smooth;-webkit-font-feature-settings:"palt";font-feature-settings:"palt"}
+body{overflow-x:hidden}
+
+/* Slide container */
+.deck{position:relative;width:100%;min-height:100vh}
+.slide{
+  width:100%;min-height:100vh;padding:48px 72px 96px;
+  display:none;flex-direction:column;
+  background:var(--paper);
+  page-break-after:always;
+}
+.slide.active{display:flex;animation:fadeIn .25s ease-out}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* Header */
+.s-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:2px solid var(--line);margin-bottom:32px;font-size:13px;color:var(--mute);letter-spacing:1px}
+.s-head .brand{font-weight:700;color:var(--deep)}
+.s-head .pg{font-variant-numeric:tabular-nums}
+
+/* Typography */
+h1.title{font-size:64px;line-height:1.1;font-weight:900;color:var(--ink);margin-bottom:18px;letter-spacing:-1px}
+h1.title .grad{background:linear-gradient(90deg,var(--sky),var(--deep));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2.h{font-size:38px;line-height:1.2;font-weight:800;margin-bottom:8px;color:var(--ink)}
+h3.sub{font-size:18px;font-weight:500;color:var(--mute);margin-bottom:28px;line-height:1.5}
+h4{font-size:20px;font-weight:700;color:var(--deep);margin:24px 0 10px}
+p{font-size:16px;line-height:1.7;margin-bottom:10px}
+ul,ol{margin:8px 0 12px 22px}
+li{font-size:16px;line-height:1.8;margin-bottom:4px}
+strong{color:var(--ink)}
+.lead{font-size:18px;line-height:1.7;color:var(--ink)}
+.muted{color:var(--mute)}
+
+/* Cover */
+.cover{justify-content:center;align-items:flex-start;padding:96px 96px;background:linear-gradient(135deg,#EAF7FC 0%,#FFFFFF 60%,#F4FBFE 100%)}
+.cover .badge{display:inline-block;background:var(--deep);color:white;padding:6px 14px;border-radius:99px;font-size:13px;letter-spacing:2px;margin-bottom:24px}
+.cover h1{font-size:84px;line-height:.95;letter-spacing:-2px;margin-bottom:24px;font-weight:900}
+.cover .meta{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;width:100%;font-size:14px;color:var(--mute)}
+.cover .meta b{color:var(--ink);font-weight:700;font-size:16px}
+
+/* Part divider */
+.part-divider{justify-content:center;align-items:center;background:linear-gradient(135deg,var(--deep) 0%,#246F8F 100%);color:white;text-align:center}
+.part-divider .num{font-size:120px;font-weight:900;line-height:1;letter-spacing:-4px;color:rgba(255,255,255,.18)}
+.part-divider h1{font-size:64px;font-weight:800;margin-top:-30px}
+.part-divider p{font-size:20px;color:rgba(255,255,255,.85);margin-top:12px;max-width:720px}
+
+/* Cards / boxes */
+.row{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:18px 0}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;margin:16px 0}
+.card{background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:22px}
+.card .tag{display:inline-block;background:var(--sky);color:var(--ink);font-size:11px;font-weight:700;padding:3px 10px;border-radius:99px;margin-bottom:10px;letter-spacing:1px}
+.card h5{font-size:18px;font-weight:700;margin-bottom:8px;color:var(--ink)}
+.card p{font-size:14px;color:var(--mute);line-height:1.6}
+
+.callout{background:#EAF7FC;border-left:4px solid var(--deep);padding:14px 18px;border-radius:6px;margin:14px 0;font-size:15px;line-height:1.7}
+.callout.warn{background:#FFF7E6;border-left-color:var(--warn)}
+.callout.ok{background:#E7F7EF;border-left-color:var(--ok)}
+.callout.accent{background:#FFF1E6;border-left-color:var(--accent)}
+.callout b{color:var(--ink)}
+
+.deliver{background:#E7F7EF;border:1.5px solid #B0E2C7;border-radius:12px;padding:14px 18px;margin:16px 0;font-size:15px}
+.deliver .ck{color:var(--ok);font-weight:800;margin-right:6px}
+
+/* Code block */
+.code{background:var(--code-bg);color:var(--code-text);border-radius:12px;padding:22px 24px;font-family:"JetBrains Mono","Noto Sans TC","SF Mono",Menlo,Consolas,"PingFang TC",monospace;font-size:13px;line-height:1.65;overflow-x:auto;white-space:pre-wrap;margin:14px 0;position:relative;box-shadow:0 6px 28px -16px rgba(15,42,56,.45)}
+.code .label{position:absolute;top:10px;right:14px;font-size:11px;color:var(--code-key);letter-spacing:2px;text-transform:uppercase}
+.code .copy{position:absolute;top:10px;right:96px;font-size:11px;color:var(--code-text);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:6px;padding:3px 10px;cursor:pointer;font-family:inherit}
+.code .copy:hover{background:rgba(255,255,255,.18)}
+.code b{color:var(--code-key);font-weight:600}
+.code i{color:var(--code-str);font-style:normal}
+.code .c{color:#7DA9BD}
+
+/* Tables */
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;line-height:1.5}
+th{background:#EAF7FC;color:var(--deep);font-weight:700;font-size:13px;letter-spacing:1px}
+td .em{color:var(--accent);font-weight:700}
+
+/* Numbered steps */
+.steps{counter-reset:step;list-style:none;margin:14px 0 14px 0}
+.steps li{position:relative;padding:10px 0 10px 50px;border-bottom:1px dashed var(--line);font-size:15px;line-height:1.6;list-style:none}
+.steps li::before{counter-increment:step;content:counter(step);position:absolute;left:0;top:8px;width:34px;height:34px;border-radius:50%;background:var(--deep);color:white;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px}
+.steps li:last-child{border-bottom:none}
+
+/* Pill list */
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.pill{background:#EAF7FC;color:var(--deep);padding:5px 12px;border-radius:99px;font-size:13px;font-weight:600}
+
+/* Nav */
+.nav{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:rgba(15,42,56,.92);backdrop-filter:blur(8px);color:white;border-radius:99px;padding:8px 16px;display:flex;align-items:center;gap:10px;font-size:13px;z-index:100;box-shadow:0 12px 40px -10px rgba(15,42,56,.4)}
+.nav button{background:transparent;border:1px solid rgba(255,255,255,.25);color:white;border-radius:99px;width:32px;height:32px;cursor:pointer;font-size:14px;transition:.15s}
+.nav button:hover{background:rgba(255,255,255,.18)}
+.nav .pgnum{font-variant-numeric:tabular-nums;min-width:60px;text-align:center;letter-spacing:1px}
+.nav .toc-btn{padding:0 12px;width:auto;font-size:12px;letter-spacing:1px}
+.nav .pbar{height:3px;background:rgba(255,255,255,.18);border-radius:99px;width:120px;overflow:hidden}
+.nav .pbar i{display:block;height:100%;background:var(--sky);width:0;transition:.3s}
+
+/* TOC overlay */
+.toc{position:fixed;inset:0;background:rgba(15,42,56,.95);backdrop-filter:blur(12px);z-index:200;display:none;padding:60px 80px;overflow-y:auto;color:white}
+.toc.open{display:block}
+.toc h2{font-size:32px;margin-bottom:24px;color:white}
+.toc ul{list-style:none;margin:0;columns:2;column-gap:48px}
+.toc li{padding:8px 0;cursor:pointer;font-size:15px;border-bottom:1px solid rgba(255,255,255,.08);break-inside:avoid;color:rgba(255,255,255,.9)}
+.toc li:hover{color:var(--sky)}
+.toc li .pn{display:inline-block;width:36px;color:var(--sky);font-variant-numeric:tabular-nums;font-weight:700}
+.toc .close{position:absolute;top:24px;right:24px;background:transparent;border:1px solid rgba(255,255,255,.3);color:white;border-radius:50%;width:40px;height:40px;cursor:pointer;font-size:20px}
+.toc h3{font-size:14px;color:var(--sky);text-transform:uppercase;letter-spacing:2px;margin:24px 0 8px;break-before:column}
+
+/* Print */
+@page{size:A4 landscape;margin:0}
+@media print{
+  *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;color-adjust:exact!important}
+  .nav,.toc{display:none!important}
+  .slide{display:flex!important;page-break-after:always;break-after:page;min-height:auto;height:210mm;width:297mm;padding:18mm 22mm;overflow:hidden}
+  .slide:last-child{page-break-after:auto}
+  .cover{padding:24mm 28mm}
+  body{background:white;margin:0}
+  .deck{width:auto}
+  h1.title{font-size:54px}
+  .cover h1{font-size:64px}
+  h2.h{font-size:30px}
+  .code{font-size:11.5px;line-height:1.55;padding:14px 16px;box-shadow:none;break-inside:avoid}
+  .code .copy{display:none}
+  table{font-size:12.5px;break-inside:avoid}
+  th,td{padding:6px 10px}
+  .row,.row3{break-inside:avoid}
+  .deliver,.callout{break-inside:avoid;font-size:13px}
+  li{font-size:13.5px}
+}
+@media (max-width:900px){
+  .slide{padding:32px 24px 80px}
+  h1.title{font-size:42px}.cover h1{font-size:54px}
+  .row,.row3{grid-template-columns:1fr}
+  .toc ul{columns:1}
+}
+</style>
+</head>
+<body>
+
+<div class="deck">
+
+<!-- ============ SLIDE 1 · 封面 ============ -->
+<section class="slide cover active">
+  <span class="badge">VIRALARC × KCWINWIN · v13</span>
+  <h1>AI 電商內容<br><span style="background:linear-gradient(90deg,var(--sky),var(--deep));-webkit-background-clip:text;color:transparent">創作實戰班</span></h1>
+  <p class="lead" style="max-width:640px;color:var(--mute)">3.5 小時，從 0 到完整內容工廠。<br>一個 Claude 視窗搞定貼文、限動、Reels、廣告片。</p>
+  <div class="meta">
+    <div>
+      <b>講師｜林子崴 Elvis</b><br>
+      ViralArc AI 共同創辦人 · 3 年 / 15+ NBA 球星 / 3 億流量
+    </div>
+    <div style="text-align:right">
+      <b>v13.0</b><br>2026-05-09
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 2 · 課程地圖 ============ -->
+<section class="slide">
+  <div class="s-head"><span class="brand">課程地圖</span><span class="pg">02 / 27</span></div>
+  <h2 class="h">3.5 小時你會帶走的東西</h2>
+  <h3 class="sub">不是聽完，是做完。每一章結尾都有「✅ 你會得到」具體交付物。</h3>
+
+  <div class="row3">
+    <div class="card"><span class="tag">PART 1 · 60 分</span><h5>前置準備</h5>
+      <p>裝 Skills、連 MCP、餵故事、設風格 — 一次到位，後面所有 Prompt 都自動讀</p></div>
+    <div class="card"><span class="tag">PART 2 · 50 分</span><h5>素材庫地基</h5>
+      <p>拍 2 張關鍵照 → AI 自動產 30 張素材包（人+產品 10 / 純人 10 / 純產品 10）</p></div>
+    <div class="card"><span class="tag">PART 3 · 80 分</span><h5>5 模板創作</h5>
+      <p>貼文 / 限動 / 對嘴金句 / Reels / 廣告 — 每模板一個 Prompt，自動配圖</p></div>
+  </div>
+
+  <h4>核心心法（5 個字）</h4>
+  <div class="callout accent"><b>拖檔 + 講話。</b>從頭到尾只開 Claude 一個視窗。素材上傳、生圖、生影片、對嘴、廣告 preset — Claude 透過 Higgsfield MCP 後台全自動處理，你不用切視窗、不用複製 Prompt 跨平台。</div>
+
+  <table>
+    <tr><th width="60">#</th><th>學員只做</th><th>Claude 自動做</th></tr>
+    <tr><td>1</td><td>把照片拖進對話、講需求</td><td>upload_image / generate_image / generate_video / generate_speech_video</td></tr>
+    <tr><td>2</td><td>選變體、講「光太冷重生」</td><td>調參數重跑、維護 M01–M32 對照表</td></tr>
+    <tr><td>3</td><td>下載成品</td><td>路由到對的 model（nano_banana_pro / soul_2 / kling_2_6_lipsync）</td></tr>
+  </table>
+</section>
+
+<!-- ============ SLIDE 3 · PART 1 標題頁 ============ -->
+<section class="slide part-divider">
+  <div class="num">01</div>
+  <h1>前置準備</h1>
+  <p>把 Claude 變成你的專屬內容工廠。<br>這 60 分鐘做完，後面 Prompt 通通不用再填故事 / 受眾 / 風格。</p>
+</section>
+
+<!-- ============ SLIDE 4 · 1.1 安裝 Skills ============ -->
+<section class="slide">
+  <div class="s-head"><span class="brand">PART 1 · 前置準備</span><span class="pg">04 / 27</span></div>
+  <h2 class="h">1.1　安裝 KCWinWin Skills 包</h2>
+  <h3 class="sub">把 70 個 SKILL.md 一次裝進 Claude — 從此「啟動 [skill 名]」一句話跑完整套 SOP</h3>
+
+  <div class="row">
+    <div class="card"><span class="tag">方法 A · Claude.ai 網頁版</span><h5>5 分鐘 · 推薦給新手</h5>
+      <ol>
+        <li>到 GitHub <code>github.com/ElvisLin0723/kcwinwin-skills</code></li>
+        <li>右上 Code → Download ZIP → 解壓縮</li>
+        <li>進你的 Project → Knowledge → Add content → Upload files</li>
+        <li>把整個 <code>skills/</code> 資料夾拖進去（Claude 會自動掃描所有 .md）</li>
+      </ol>
+    </div>
+    <div class="card"><span class="tag">方法 B · Claude Code CLI</span><h5>2 分鐘 · 給工程師</h5>
+      <ol>
+        <li><code>cd ~/.claude/skills</code></li>
+        <li><code>git clone https://github.com/ElvisLin0723/kcwinwin-skills</code></li>
+        <li>開新對話 Claude 自動載入</li>
+      </ol>
+    </div>
+  </div>
+
+  <h4>裝完後驗證 — 貼這段進對話</h4>
+  <div class="code"><span class="label">VERIFY</span><button class="copy">Copy</button>我剛把 KCWinWin Skills 包裝好了。請完成 3 件事：
+
+<b>1.</b> 列出你讀到的所有 Skill 名字，按 12 大類分組：
+   品牌地基 / 視覺 / 產品素材 / 貼文 / 限動 / Reels / 廣告 / 數據 /
+   合規 / 流程 Coach / 客戶見證 / 雜項
+<b>2.</b> 確認規則：當我說「啟動 <i>[skill 名]</i>」，
+   你會打開那份 SKILL.md 照流程執行，不要自己亂編
+<b>3.</b> 回報：「✅ 70 個 Skill 安裝成功，準備好了」
+
+如果有缺檔，列出缺哪幾個，我重傳。</div>
+
+  <div class="deliver"><span class="ck">✅</span><b>你會得到：</b>Claude 確認 70 個 Skill 全部認得，後面所有「啟動 XX Skill」自動跑 SOP</div>
+</section>
+
+<!-- ============ SLIDE 5 · 1.2 連 MCP ============ -->
+<section class="slide">
+  <div class="s-head"><span class="brand">PART 1 · 前置準備</span><span class="pg">05 / 27</span></div>
+  <h2 class="h">1.2　連 Higgsfield MCP（一次性，永久受用）</h2>
+  <h3 class="sub">這是 PART 1 唯一需要你動手到 Claude 設定頁的步驟。連完之後永遠不用再碰 Higgsfield 網站。</h3>
+
+  <ol class="steps">
+    <li>登入 claude.ai → 左下頭像 → <b>Settings</b>（確認你是 Pro / Team / Max 付費版）</li>
+    <li>左欄「<b>Connectors</b>」→ 拉到底「<b>Add custom connector</b>」</li>
+    <li>填兩欄：<br>　Name：<code>Higgsfield</code>　　URL：<code>https://mcp.higgsfield.ai/mcp</code></li>
+    <li>點 Add → Connect → 跳轉 Higgsfield 登入頁授權</li>
+    <li>回 Claude，工具列看到 Higgsfield 圖示 = 完成</li>
+  </ol>
+
+  <h4>裝完驗證 — 貼進對話</h4>
+  <div class="code"><span class="label">VERIFY MCP</span><button class="copy">Copy</button>請呼叫 Higgsfield MCP 完成 5 件事：
+
+<b>1.</b> 用 <i>list_models</i> 列出所有可用的圖片 + 影片 + 對嘴模型
+<b>2.</b> 確認以下 model_id 都存在（後面課程會用到）：
+   圖片：<i>nano_banana_pro</i>, <i>soul_2</i>, <i>gpt_image_2</i>
+   影片：<i>seedance_2_0</i>, <i>kling_3_0</i>, <i>wan_2_6</i>
+   對嘴：<i>kling_2_6_lipsync</i>, <i>kling_avatar</i>
+<b>3.</b> 用 balance（或對應工具）查我目前 credit 餘額
+<b>4.</b> 設定鐵則並記下：
+   ✓ 之後所有生圖／生影片，<b>透過 MCP 直接執行</b>
+   ✓ 不要叫我複製 Prompt 到 Higgsfield 網站
+   ✓ 我拖進對話的圖，你自動 <i>upload_image</i> 取得 URL 並維護一份
+     對照表（M01 → url_a, M02 → url_b...），後面我說「用 M01」
+     你自動代入正確 URL
+<b>5.</b> 回報：「✅ MCP 已就緒，credit 餘額 X，對照表已建立空白」</div>
+
+  <div class="deliver"><span class="ck">✅</span><b>你會得到：</b>MCP 工具列就緒、credit 顯示、Claude 確認「素材庫對照表」邏輯，從此你只講話、不切視窗</div>
+</section>
+
+<!-- ============ SLIDE 6 · 1.3 餵 Knowledge ============ -->
+<section class="slide">
+  <div class="s-head"><span class="brand">PART 1 · 前置準備</span><span class="pg">06 / 27</span></div>
+  <h2 class="h">1.3　餵 Knowledge：能丟的全部丟</h2>
+  <h3 class="sub">過去貼文截圖 / 客戶 LINE / 廠商 DM / 競品 IG / Pinterest 風格圖 — 一個 Prompt 全自動分類歸檔</h3>
+
+  <div class="callout"><b>核心原則：</b>Claude 寫得「像不像你」差別不在 AI 強弱，差別在你給它多少素材。今天能丟的全部丟，Claude 自己分類、馬賽克化、寫進 Knowledge。</div>
+
+  <div class="code"><span class="label">FEED KNOWLEDGE</span><button class="copy">Copy</button>啟動 <i>knowledge-builder-master</i> Skill。
+
+我接下來會在這個對話一次丟很多東西：截圖、文字段落、檔案、URL。
+請你「分類 + 馬賽克 + 寫回 Project Knowledge」全自動歸檔，不要問我每個放哪。
+
+<b>【自動分類規則】</b>
+我丟的東西 → 你判斷類別 → 寫到對應檔（沒檔就建）：
+
+  過去爆過的貼文（文字／截圖）   → <i>07_過去成功貼文.md</i>
+  過去 flop 的貼文                 → <i>08_過去失敗貼文.md</i>
+  客戶 LINE／IG DM 截圖／文字     → <i>09_客戶見證庫.md</i>
+  廠商給的產品規格／官網／DM     → <i>04_產品SKU.md</i>
+                                    （自動拆 5 句 hook + 法規禁字 + 客戶常問 5 題）
+  競品 IG 帳號截圖／URL           → <i>11_競品分析.md</i>
+  Pinterest 風格參考圖             → 暫存，PART 1.6 反向工程用
+  客戶常問問題                    → <i>10_常見Q&A.md</i>
+  我隨手寫的人生片段              → 併入 <i>01_個人故事.md</i> 對應段落
+  人物照／產品照                   → 不寫進 Knowledge，呼叫 <i>upload_image</i> 進素材庫對照表
+  不確定怎麼分                    → <i>99_暫存箱.md</i>，回報後我手動歸
+
+<b>【自動處理規則】</b>
+  ✓ 客戶名字 / 頭像 / 電話 / Email → 全部馬賽克化（███）才存
+  ✓ 法規敏感字（治療 / 療效 / 100% / 神奇）→ 標紅燈 + 給替代詞
+  ✓ 重複內容 → 自動去重，告訴我「已合併」
+  ✓ 每丟一批，你回報：
+     「✅ 收到 X 個素材：A 個歸 07、B 個歸 09、C 個是 Pinterest 暫存」
+
+<b>【現在開始】</b>
+我會分批丟 — 每批丟完你就跑分類。準備好了就回我「準備好，開始丟」。</div>
+
+  <div class="deliver"><span class="ck">✅</span><b>你會得到：</b>04 / 07 / 08 / 09 / 10 / 11 等 Knowledge 檔案分類好＋馬賽克化＋法規護欄。後面所有 Skill 自動讀這些檔，寫出來像你。</div>
+</section>
+
+<!-- ============ SLIDE 7 · 1.4 寫個人故事 ============ -->
+<section class="slide">
+  <div class="s-head"><span class="brand">PART 1 · 前置準備</span><span class="pg">07 / 27</span></div>
+  <h2 class="h">1.4　寫個人故事（6 段結構）</h2>
+  <h3 class="sub">這是 Claude 寫貼文「像不像你」的根本。AI 不能虛構，必須你親自寫第一版，AI 潤稿。</h3>
+
+  <div class="row">
+    <div class="card"><span class="tag">單檔模式</span><h5>主人格故事</h5>
+      <p>大多數學員：1 份 1500 字的核心故事 → <code>01_個人故事.md</code></p>
+    </div>
+    <div class="card"><span class="tag">多檔模式</span><h5>多面向 / 多階段故事</h5>
+      <p>有副業 / 雙身份 / 不同階段（媽媽前 vs 媽媽後）：分檔存 <code>01a_xxx.md</code>、<code>01b_xxx.md</code>，後面 Skill 會問你「這篇要套哪一份」</p>
+    </div>
+  </div>
+
+  <div class="code"><span class="label">STORY · 6 段引導</span><button class="copy">Copy</button>啟動 <i>six-section-story-writer</i> Skill，6 段引導模式。
+
+<b>【模式選擇】</b>
+我要寫的故事數量：(單檔 / 多檔，我選 ___)
+  · 單檔 = 一份 1500 字主故事，存 <i>01_個人故事.md</i>
+  · 多檔 = 我有 N 個面向（例：媽媽前 / 媽媽後 / 副業）
+          請各別存 <i>01a_xxx.md</i>、<i>01b_xxx.md</i>... 命名你來幫我取
+
+<b>【你的引導規則】</b>
+  ✓ 一段一段問，<b>每段最多 2 題引導問句</b>（不要一次倒一堆）
+  ✓ 我講不清楚 → 給我 3 個選項讓我選
+  ✓ 不要替我虛構任何細節（時間、地點、人物原話）
+  ✓ 我答完一段 → 立刻潤稿（保留我的口頭禪、語氣、情緒）→ 給我看
+  ✓ 我說「OK」→ 進下一段；我說「再補一個細節」→ 你問細節再潤
+  ✓ 6 段全部 OK 後，整合成完整文 → <i>upload_image</i> 不需要、直接寫進 Knowledge
+
+<b>【6 段框架】</b>
+  1. 起點（100-200 字）：童年最深記憶 / 第一份工作
+  2. 高光（100-200 字）：你最被肯定 / 最得意的時刻
+  3. 低谷（150-300 字）：跌得最重的事件 — 具體場景、那天天氣
+  4. 挫折（150-300 字）：低谷時你經歷什麼 — 失眠 / 哭點 / 自我懷疑
+  5. 轉變（200-400 字）：什麼讓你爬起來 — 一句話 / 一個人 / 一個產品
+  6. 願景（100-200 字）：現在你想做什麼 — 具體可量化
+
+<b>【完成後】</b>
+  ✓ 自動寫進 <i>01_個人故事.md</i>（多檔則分別存）
+  ✓ 同步抽出 12 個關鍵詞（口頭禪 / 慣用句）→ 寫進 <i>12_個人關鍵詞庫.md</i>
+  ✓ 回報「✅ 故事已存 + 關鍵詞庫已建」
+
+請從第 1 段開始問我。</div>
+
+  <div class="deliver"><span class="ck">✅</span><b>你會得到：</b>1500 字個人故事（單檔或多檔）+ 自動萃取的 12 關鍵詞庫。後面貼文 / Reels / 廣告寫的話自動帶你的口頭禪。</div>
+</section>
+
+<!-- ============ SLIDE 8 · 1.5 風格路線 A ============ -->
+<section class="slide">
+  <div class="s-head"><span class="brand">PART 1 · 前置準備</span><span class="pg">08 / 27</span></div>
+  <h2 class="h">1.5　設個人風格 · 路線 A：10 風格挑 1</h2>
+  <h3 class="sub">不會選色 / 不懂設計 → 從市場驗證的 10 種風格挑 1。一句話安裝。</h3>
+
+  <table>
+    <tr><th>#</th><th>風格</th><th>適合</th><th>主色</th></tr>
+    <tr><td>1</td><td>莫蘭迪奶油</td><td>溫柔知性 / 高端保養 / 25-45 歲</td><td>#E8DDD4 #B8A99A</td></tr>
+    <tr><td>2</td><td>韓系奶茶</td><td>日常親切 / 保健日用 / 28-40 歲</td><td>#C8A47E #E8D5B9</td></tr>
+    <tr><td>3</td><td>純白極簡</td><td>高級精品 / 醫美抗老 / 30-50 歲</td><td>#FFFFFF #1A1A1A</td></tr>
+    <tr><td>4</td><td>莓果甜心</td><td>浪漫少女 / 香氛彩妝 / 22-35 歲</td><td>#B83B5E #F5C7CE</td></tr>
+    <tr><td>5</td><td>抹茶森林</td><td>自然療癒 / 有機保健 / 28-45 歲</td><td>#87A878 #E8E4D0</td></tr>
+    <tr><td>6</td><td>千禧粉嫩</td><td>活潑年輕 / 學生族 / 18-28 歲</td><td>#FFB6C1 #FF69B4</td></tr>
+    <tr><td>7</td><td>暖陽奶油</td><td>元氣陽光 / 維他命運動 / 25-40 歲</td><td>#F4A261 #FFE8D6</td></tr>
+    <tr><td>8</td><td>復古港風</td><td>文青懷舊 / 漢方滋補 / 30-50 歲</td><td>#8B3A3A #D4B896</td></tr>
+    <tr><td>9</td><td>Y2K 潮流</td><td>個性女王 / 潮流彩妝 / 18-30 歲</td><td>#C77DFF #FFD700</td></tr>
+    <tr><td>10</td><td>黑金高級</td><td>都會質感 / 抗老輕醫美 / 35-55 歲</td><td>#1A1A1A #D4AF37</td></tr>
+  </table>
+
+  <div class="code"><span class="label">STYLE · 一句話安裝</span><button class="copy">Copy</button>啟動 <i>style-installer</i> Skill。
+
+<b>【我選的風格】</b>第 ___ 號（從上表挑 1，例：1 莫蘭迪奶油）
+
+<b>【請完成 4 件事】</b>
+<b>1.</b> 從 Skill 內建風格庫抓對應的完整 Style Token：
+   ✓ 主色 / 輔色 / 點綴 HEX
+   ✓ 中文 / 英文字體選擇 + 字重
+   ✓ 語氣 5 關鍵詞 + 寫作規則 5 條 + Never 5 條
+   ✓ 排版規則（圖文比、留白、邊框）
+   ✓ 圖片風格指示（光線、場景、模特表情）
+
+<b>2.</b> 寫進 <i>05_品牌視覺規範.md</i>，不用我手動存
+
+<b>3.</b> 同步加進 Custom Instructions 提醒：
+   「所有產出（文字 / 圖片 prompt / 影片 prompt）必須套 05 的 Style Token，
+    不可改色、不可改字體、不可違反 Never 規則」
+
+<b>4.</b> 給我 3 個套用範例驗證：
+   ✓ 一段 200 字貼文（套語氣 + 關鍵詞）
+   ✓ 一段 generate_image prompt（套色溫 + 場景）
+   ✓ 一段 generate_video prompt（套拍攝感 + 動作）
+
+完成後回報「✅ Style Token 已同步 + 3 範例已驗證」。</div>
+
+  <div class="deliver"><span class="ck">✅</span><b>你會得到：</b>1 份 <code>05_品牌視覺規範.md</code> + Custom Instructions 自動套用 + 3 個驗證範例證明 Token 正常運作</div>
+</section>
+
+<!-- ============ SLIDE 9 · 1.6 風格路線 B ============ -->
+<section class="slide">
+  <div class="s-head"><span class="brand">PART 1 · 前置準備</span><span class="pg">09 / 27</span></div>
+  <h2 class="h">1.6　設個人風格 · 路線 B：Pinterest 反向工程</h2>
+  <h3 class="sub">10 風格沒一個喜歡 → 去 Pinterest 找 3-5 張你看了想 save 的，Claude 拆給你。</h3>
+
+  <div class="callout"><b>30 分鐘流程：</b>① Pinterest 找 3-5 張同風格 reference（搜「instagram story design [風格詞]」例：morandi / coquette / vogue editorial）　② 全部下載　③ 一次拖進 Claude　④ 貼下面 Prompt</div>
+
+  <div class="code"><span class="label">PINTEREST 反向工程</span><button class="copy">Copy</button>我剛拖了 3-5 張 Pinterest 喜歡的設計圖到對話。
+
+啟動 <i>visual-style-explorer</i> Skill，反向工程模式。
+
+<b>【為什麼拖多張】</b>看 1 張 = 容易誤判個別特徵；看 3-5 張同風格 = 你能歸納共通基因。
+
+<b>【請完成 4 階段】</b>
+
+<b>階段 1 · 逐張視覺解構</b>
+每張分析：
+  ✓ 色票（5 個 HEX：背景 / 主色 / 輔色 / 點綴 / 文字）
+  ✓ 字體類型（中文襯線 / 無襯線 / 手寫；英文 serif / sans / script）
+  ✓ 構圖規則（對稱 / 不對稱 / 置中 / 三分法 / 留白比 X%）
+  ✓ 元素清單（照片 / 插畫 / 紋理 / 裝飾 / 拼貼）
+  ✓ 氛圍 5 關鍵詞
+
+<b>階段 2 · 共通基因歸納</b>
+這 3-5 張的共通點：
+  ✓ 共通色票 3-5 個 HEX
+  ✓ 共通字體偏好
+  ✓ 共通構圖傾向
+  ✓ 共通氛圍
+
+<b>階段 3 · 我的專屬 Token 整合</b>
+產出「我的 Pinterest 個人風格 Token」 — 結構：
+  # 風格名稱（你幫我取，要有畫面感，例：「霧霾米白詩集」）
+  # 風格基因一句話 / # 適合 TA / # 色彩 / # 字體 / # 寫作規則 5 條 /
+  # 排版規則 5 條 / # 圖片風格指示
+
+<b>階段 4 · 驗證 + 寫回 Knowledge</b>
+  ✓ 自動寫進 <i>05b_我的Pinterest風格Token.md</i>
+  ✓ 給我「測試 prompt」 — 套這個 Token 跑 1 張限動圖
+    （呼叫 <i>generate_image</i> model_id=<i>nano_banana_pro</i>, aspect_ratio=9:16）
+  ✓ 我看圖 → 像 reference = 成功；不像 → 我講「第 X 點偏離」你重整合
+  ✓ 通過後 Custom Instructions 加：「所有產出套 05b」
+
+開始階段 1。</div>
+
+  <div class="deliver"><span class="ck">✅</span><b>你會得到：</b>1 份專屬 <code>05b_我的Pinterest風格Token.md</code> + 1 張驗證圖證明 Token 正確 + 比 10 風格庫更精準的個人化視覺</div>
+</section>
+
+<!-- ============ SLIDE 10 · PART 2 標題頁 ============ -->
+<section class="slide part-divider">
+  <div class="num">02</div>
+  <h1>素材庫地基</h1>
+  <p>拍 2 張 + AI 生 30 張 = 你的 32 張內容彈藥庫。<br>後面所有貼文 / 限動 / Reels 配圖，Claude 從這 32 張自動挑。</p>
+</section>
+
+<!-- ============ SLIDE 11 · 2.1 拍 2 張 ============ -->
+<section class="slide">
+  <div class="s-head"><span class="brand">PART 2 · 素材庫</span><span class="pg">11 / 27</span></div>
+  <h2 class="h">2.1　拍 2 張關鍵照（這是你今天唯一要動手拍的）</h2>
+  <h3 class="sub">M01 你的正面照 + M02 真實產品照 — 後面 30 張 AI 用這 2 張當樣本生</h3>
+
+  <div class="row">
+    <div class="card"><span class="tag">M01 · 你的正面照</span><h5>拍攝 SOP</h5>
+      <ul>
+        <li><b>環境</b>：自然光窗邊（光從左或右，不要逆光）</li>
+        <li><b>背景</b>：白牆 / 簡單窗景 / 書架（亂桌面不行）</li>
+        <li><b>姿勢</b>：正面看鏡頭，自然微笑或平靜</li>
+        <li><b>解析度</b>：1080p 以上（iPhone 預設都夠）</li>
+        <li><b>禁忌</b>：不套濾鏡、不修圖、不去背、不打閃燈</li>
+      </ul>
+    </div>
+    <div class="card"><span class="tag">M02 · 真實產品照</span><h5>拍攝 SOP</h5>
+      <ul>
+        <li><b>背景</b>：A4 白紙平鋪在桌上</li>
+        <li><b>位置</b>：產品正面朝上，文字面清楚可讀</li>
+        <li><b>角度</b>：從正上方往下拍，產品占畫面 60%+</li>
+        <li><b>光線</b>：自然光從旁邊照進來</li>
+        <li><b>禁忌</b>：絕對不修圖、不去背、不套濾鏡</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout warn"><b>為什麼產品照不能用網路圖？</b>如果產品形狀特別（例：滴薑黃是「湯匙吸嘴形透明扁平包」），用文字描述給 AI 100% 畫錯。給真實照片當 reference 才能畫對。</div>
+
+  <h4>拖進 Claude — 30 秒搞定</h4>
+  <div class="code"><span class="label">UPLOAD M01 / M02</span><button class="copy">Copy</button>我剛拖了 2 張照片到對話：第 1 張是我的正面照、第 2 張是我的真實產品照。
+
+請完成：
+<b>1.</b> 呼叫 <i>upload_image</i> 把 2 張上傳到 Higgsfield，取得 hosted URL
+<b>2.</b> 在你的「素材庫對照表」記錄：
+   M01 → [正面照 URL]
+   M02 → [產品照 URL]
+<b>3.</b> 從 M02 自動萃取產品識別特徵（後面圖片 prompt 自動帶）：
+   ✓ 形狀（例：湯匙吸嘴透明扁平包）
+   ✓ 顏色（例：橘黃液體）
+   ✓ 印字（例：「滴 KCwinwin 薑黃 EX 95%」）
+   寫進 <i>04_產品SKU.md</i> 的「產品識別」段
+<b>4.</b> 回報「✅ M01、M02 已上傳，產品特徵已記錄。素材庫目前 2/32」</div>
+
+  <div class="deliver"><span class="ck">✅</span><b>你會得到：</b>素材庫對照表 M01 / M02、產品識別特徵自動寫進 SKU 檔。下一頁開始 AI 自動產 30 張。</div>
+</section>
+
+<!-- ============ SLIDE 12 · 2.2 A 組 10 張 ============ -->
+<section class="slide">
+  <div class="s-head"><span class="brand">PART 2 · 素材庫</span><span class="pg">12 / 27</span></div>
+  <h2 class="h">2.2　A 組｜人 + 產品 10 場景（M03–M12）</h2>
+  <h3 class="sub">10 個生活場景 × 同一張臉 × 同一個產品 = 你的「日常使用感」素材包</h3>
+
+  <table>
+    <tr><th>編號</th><th>場景</th><th>拍攝感</th><th>用途</th></tr>
+    <tr><td>M03</td><td>廚房手持</td><td>iPhone selfie</td><td>UGC / Reels 主推</td></tr>
+    <tr><td>M04</td><td>浴室梳妝台</td><td>editorial</td><td>儀式感貼文</td></tr>
+    <tr><td>M05</td><td>辦公桌邊</td><td>lifestyle</td><td>產品教育</td></tr>
+    <tr><td>M06</td><td>咖啡廳餐桌</td><td>editorial</td><td>品牌氛圍</td></tr>
+    <tr><td>M07</td><td>床邊晨光</td><td>lifestyle</td><td>個人故事</td></tr>
+    <tr><td>M08</td><td>鏡前自拍展示</td><td>iPhone selfie</td><td>限動主推</td></tr>
+    <tr><td>M09</td><td>戶外野餐</td><td>editorial</td><td>季節情境</td></tr>
+    <tr><td>M10</td><td>窗邊閱讀</td><td>lifestyle</td><td>慢生活感</td></tr>
+    <tr><td>M11</td><td>梳妝台儀式感</td><td>editorial</td><td>反向觀點貼文</td></tr>
+    <tr><td>M12</td><td>Reels 開箱瞬間</td><td>iPhone 9:16</td><td>限動 / 短 Reels</td></tr>
+  </table>
+
+  <div class="code"><span class="label">A 組 · 一鍵 10 張</span><button class="copy">Copy</button>啟動 <i>scene-multiplier</i> Skill，A 組模式。
+
+<b>【背景】</b>
+你已維護素材庫對照表：M01（我的正面照 URL）+ M02（真實產品照 URL）。
+Style Token 在 <i>05_品牌視覺規範.md</i>（或 05b）。
+產品識別特徵在 <i>04_產品SKU.md</i>。
+
+<b>【任務】</b>
+產 10 張「我 + 我的產品在 10 個生活場景」素材，編號 M03–M12 存進對照表。
+
+<b>【MCP 呼叫鐵則 — 全部你後台跑】</b>
+  · 工具：<i>generate_image</i>
+  · model_id：<i>nano_banana_pro</i>（多 reference 鎖人臉+產品最強）
+  · image_url：同時帶 M01 + M02 兩張 URL（雙 reference）
+  · aspect_ratio：4:5（Reels 場景用 9:16）
+  · quality：1080p
+  · enhance_prompt：false（避免 model 把 35 歲改寫成 25 歲）
+  · 每張產 4 變體擇優
+
+<b>【10 場景 prompt 由 Skill 內建，每張共用結構】</b>
+  Same Asian woman from reference 1 (age 35), holding the exact product
+  from reference 2 (shape/color/printed text IDENTICAL).
+  [場景描述]、[拍攝感]、[光線]、[氛圍套 Style Token 色溫]
+  CRITICAL: face IDENTICAL to ref 1, product IDENTICAL to ref 2
+  Negative: do not redesign product, do not change face proportions,
+  do not add Chinese text overlay, no "treatment" "therapy" implications
+
+<b>【執行流程】</b>
+  ✓ 預設「一張一張跑」：產 M03 4 變體 → 顯示 → 我選 → 存對照表 → 下一張
+  ✓ 我講「全部一次跑」→ 你分批並行（≤8 並發避 rate limit）
+  ✓ 不滿意 → 我講「M05 光太冷重生暖色」「M07 產品形狀不對重生」
+    → 你只重跑那張，其他不動
+
+<b>【完成後回報】</b>
+  ✅ M03–M12 已存對照表（10/10）
+  ✅ 素材庫目前 12/32（M01–M12）
+  ✅ 預估花費 ~XXX credit ≈ NTD ~XXX
+
+開始跑 M03。</div>
+
+  <div class="deliver"><span class="ck">✅</span><b>你會得到：</b>10 張「同臉 + 同產品 + 不同生活場景」素材，編號 M03–M12 存進對照表。約 NTD 200-300 credit。</div>
+</section>
+
+<!-- ============ SLIDE 13 · 2.3 B 組 10 張 ============ -->
+<section class="slide">
+  <div class="s-head"><span class="brand">PART 2 · 素材庫</span><span class="pg">13 / 27</span></div>
+  <h2 class="h">2.3　B 組｜純人物 10 場景（M13–M22）</h2>
+  <h3 class="sub">純粹的你 — 沒有產品的純情緒場景，給「個人故事 / 痛點共鳴 / 反向觀點」貼文用</h3>
+
+  <table>
+    <tr><th>編號</th><th>場景</th><th>情緒</th><th>用途</th></tr>
+    <tr><td>M13</td><td>DSLR 雜誌側臉（咖啡窗）</td><td>沉思</td><td>個人故事封面</td></tr>
+    <tr><td>M14</td><td>iPhone 自拍鏡前無妝</td><td>真實</td><td>痛點共鳴</td></tr>
+    <tr><td>M15</td><td>戶外咖啡笑</td><td>放鬆</td><td>日常生活</td></tr>
+    <tr><td>M16</td><td>窗邊沉思</td><td>低谷</td><td>個人故事低谷段</td></tr>
+    <tr><td>M17</td><td>黃昏夜跑剪影</td><td>突破</td><td>轉變段</td></tr>
+    <tr><td>M18</td><td>辦公專注</td><td>篤定</td><td>反向觀點</td></tr>
+    <tr><td>M19</td><td>側臉剪影暗系</td><td>脆弱</td><td>痛點 hook</td></tr>
+    <tr><td>M20</td><td>微笑望鏡頭</td><td>自信</td><td>客戶見證封面</td></tr>
+    <tr><td>M21</td><td>Reels 講話正面</td><td>真誠</td><td>對嘴 Reels start_image</td></tr>
+    <tr><td>M22</td><td>全身走動戶外</td><td>動感</td><td>動態廣告</td></tr>
+  </table>
+
+  <div class="code"><span class="label">B 組 · 一鍵 10 張</span><button class="copy">Copy</button>啟動 <i>scene-multiplier</i> Skill，B 組模式。
+
+<b>【背景】</b>素材庫已有 M01–M12。本批產 M13–M22 純人物素材。
+
+<b>【MCP 呼叫鐵則】</b>
+  · 工具：<i>generate_image</i>
+  · model_id：<i>soul_2</i>（純人物角色一致性最強）
+    · 注意 soul_2 預設會強制 enhance_prompt — 如果產出年齡飄掉，
+      退回 <i>nano_banana_pro</i> 單 reference 模式重跑
+  · image_url：M01 URL（單 reference）
+  · aspect_ratio：依場景（雜誌 3:4、自拍 9:16、橫景 16:9、其餘 4:5）
+  · quality：1080p
+
+<b>【50/50 拍攝感鐵則 — 自動套】</b>
+  · UGC / 自拍 / 痛點共鳴 / 真實感場景
+    → iPhone selfie aesthetic + FULL DEPTH OF FIELD
+    + natural daylight + casual handheld + NOT cinematic, NOT studio
+  · 雜誌封面 / 反向觀點 / 品牌視覺
+    → editorial portrait + 35mm film texture + soft cinematic lighting
+    + shallow DOF + magazine-quality composition
+
+<b>【共用 prompt 結構，10 場景由 Skill 內建】</b>
+  Same Asian woman from reference (age 35),
+  [場景 + 動作 + 服裝 + 表情 — 對應上表]
+  [拍攝感套 50/50 規則]
+  [氛圍套 05 Style Token 色溫]
+  CRITICAL: face IDENTICAL to reference,
+  do NOT change age (keep 35), do NOT add product (this is solo person batch)
+
+<b>【執行 + 回報】</b>
+  ✓ 預設一張一張跑，每張 4 變體
+  ✓ 我選 → 存對照表 → 下一張
+  ✓ 完成後：「✅ M13–M22 已存，素材庫 22/32」
+
+開始跑 M13。</div>
+
+  <div class="deliver"><span class="ck">✅</span><b>你會得到：</b>10 張「純你 + 不同情緒場景」素材，給情感性貼文用。M21 還會當 Reels 對嘴的 start_image 主力。</div>
+</section>
+
+<!-- ============ SLIDE 14 · 2.4 C 組 10 張 ============ -->
+<section class="slide">
+  <div class="s-head"><span class="brand">PART 2 · 素材庫</span><span class="pg">14 / 27</span></div>
+  <h2 class="h">2.4　C 組｜純產品 10 風格（M23–M32）</h2>
+  <h3 class="sub">電商主視覺 / FB 廣告 / 蝦皮列表頁 / EDM 全靠這 10 張</h3>
+
+  <table>
+    <tr><th>編號</th><th>風格</th><th>適合品類</th></tr>
+    <tr><td>M23</td><td>純白棚拍 hero</td><td>萬用主視覺（必備）</td></tr>
+    <tr><td>M24</td><td>黑岩盤中藥房</td><td>漢方 / 草本 / 保健</td></tr>
+    <tr><td>M25</td><td>沙漠日落自然系</td><td>有機 / 香料 / 旅行</td></tr>
+    <tr><td>M26</td><td>廚房 lifestyle 早餐</td><td>食品 / 飲品 / 保健</td></tr>
+    <tr><td>M27</td><td>浴室 spa 蒸氣</td><td>美容 / 保養 / 儀式感</td></tr>
+    <tr><td>M28</td><td>實驗室 95% 數據</td><td>機能保健 / 高濃度</td></tr>
+    <tr><td>M29</td><td>木桌植栽田園</td><td>純素 / 養生 / 慢生活</td></tr>
+    <tr><td>M30</td><td>雜誌 flat-lay 平拍</td><td>編輯 / 食譜 / 生活雜誌</td></tr>
+    <tr><td>M31</td><td>液體滴落微距</td><td>飲品 / 油品 / 高曝光廣告</td></tr>
+    <tr><td>M32</td><td>日式禪意榻榻米</td><td>東方草本 / 茶飲 / 漢方</td></tr>
+  </table>
+
+  <div class="code"><span class="label">C 組 · 先問適配再產</span><button class="copy">Copy</button>啟動 <i>product-multi-style-ads</i> Skill，C 組模式（10 風格）。
+
+<b>【背景】</b>素材庫已有 M01–M22。本批產 M23–M32 純產品形象。
+
+<b>【Step 0 · 先問風格適配，不要盲目套全部】</b>
+讀 <i>04_產品SKU.md</i>，分析我的產品的功效 / 客群 / 調性 / 平台，
+再對 10 風格做適配審查：
+  ✓ 高度匹配 ✅ （3-5 種，每天用）
+  ✓ 略微跳但可用 △（1-2 種，節慶 / 季節輪用）
+  ✓ 不適合 ❌ （並說明 vibe 衝突原因）
+
+例：保健養生產品 ≠ 黑金奢華（雖漂亮但客戶看了困惑）。
+告訴我哪 5 種主推、哪 2 種補充、哪 3 種跳過。我點頭 → 進 Step 1。
+
+<b>【Step 1 · MCP 呼叫鐵則】</b>
+  · 工具：<i>generate_image</i>
+  · model_id：
+    - 純產品形象（無中文標題）→ <i>nano_banana_pro</i>
+    - 含中文標題 / 賣點 / CTA 文字 → <i>gpt_image_2</i>（中文渲染最強）
+  · image_url：M02 URL（單 reference 鎖產品形狀）
+  · aspect_ratio：1:1（廣告主圖）/ 4:5（IG 大圖）/ 9:16（限動）
+  · quality：1080p
+
+<b>【共用 prompt 結構，10 風格由 Skill 內建】</b>
+  [風格名 — 對應 M23-M32]
+  Premium product photography. Resting on [表面] beside [配件].
+  [光線方向] [色溫] [額外氛圍 — 蒸氣 / 煙霧 / 飛濺水滴]
+  Product 40-60% of frame, sharp focus.
+  CRITICAL: product shape, color, printed text IDENTICAL to reference
+  (do not redesign), preserve "[產品印字]" exactly.
+  [雜誌參考 — Vogue Beauty / Bon Appetit / Conde Nast Traveler / Aesop]
+
+<b>【執行 + 回報】</b>
+  ✓ 我選定主推風格後，每張 4 變體
+  ✓ 完成後：「✅ M23–M32 已存（或主推 5 種已存）。素材庫 32/32（或 27/32）」
+  ✓ 預估花費 NTD 600-1000
+
+從 Step 0 開始 — 給我 10 風格適配分析。</div>
+
+  <div class="deliver"><span class="ck">✅</span><b>你會得到：</b>10 張（或主推 5-7 張）純產品廣告圖，編號 M23–M32。32 張素材庫滿格，後面 PART 3 所有貼文 / 限動配圖從這 32 張自動挑。</div>
+</section>
+
+<!-- ============ SLIDE 15 · PART 3 標題頁 ============ -->
+<section class="slide part-divider">
+  <div class="num">03</div>
+  <h1>5 模板創作</h1>
+  <p>貼文 / 限動 / 對嘴金句 / Reels / 廣告。<br>每模板一個 Prompt，自動配圖、自動讀故事 / 風格 / SKU — 你只說「我要做 XX」。</p>
+</section>
+
+<!-- ============ SLIDE 16 · 3.1 貼文 5 種對照 ============ -->
+<section class="slide">
+  <div class="s-head"><span class="brand">PART 3 · 5 模板</span><span class="pg">16 / 27</span></div>
+  <h2 class="h">3.1　貼文 5 種類型對照</h2>
+  <h3 class="sub">每天 1 種輪流發 = 客戶不會膩 + 演算法吃乾淨</h3>
+
+  <table>
+    <tr><th>類型</th><th>主目的</th><th>頻率</th><th>素材自動抓</th></tr>
+    <tr><td>個人故事</td><td>建立信任</td><td>週 1-2</td><td>封面：M13/M16/M19；內文：M03-M12 帶產品</td></tr>
+    <tr><td>客戶見證</td><td>銷售推力</td><td>週 2-3</td><td>角落：M20；中央：客戶 LINE 截圖（馬賽克）</td></tr>
+    <tr><td>產品教育</td><td>降低銷售阻力</td><td>週 1-2</td><td>主圖：M28/M30；輪播：M03/M05/M11 帶產品</td></tr>
+    <tr><td>反向觀點</td><td>建立記憶 / 流量</td><td>月 2-3</td><td>封面：M13/M18 強立場；對比：M19</td></tr>
+    <tr><td>痛點共鳴</td><td>情緒拉動</td><td>週 1</td><td>場景式：M14/M16/M19 + M27 浴室</td></tr>
+  </table>
+
+  <h4>一週發文表</h4>
+  <table>
+    <tr><th>週一</th><th>週二</th><th>週三</th><th>週四</th><th>週五</th><th>週六</th><th>週日</th></tr>
+    <tr>
+      <td>產品教育<br>20-22 點</td>
+      <td>客戶見證<br>12-14 點</td>
+      <td>休息<br>限動補</td>
+      <td>痛點共鳴<br>21-23 點</td>
+      <td>個人故事<br>20-22 點</td>
+      <td>休息<br>限動補</td>
+      <td>反向觀點<br>15-17 點</td>
+    </tr>
+  </table>
+
+  <div class="callout accent"><b>下一頁就是 5 合 1 萬用 Prompt。</b>不用切 5 個 Skill — 一個 Prompt 帶類型參數，Claude 自動路由 + 自動配圖。</div>
+</section>
+
+<!-- ============ SLIDE 17 · 3.2 貼文通用 Prompt ============ -->
+<section class="slide">
+  <div class="s-head"><span class="brand">PART 3 · 5 模板</span><span class="pg">17 / 27</span></div>
+  <h2 class="h">3.2　貼文萬用 Prompt（5 種共用）</h2>
+  <h3 class="sub">填 1 行類型 + 1 行主題，其他 Claude 全自動讀 Knowledge / 素材庫</h3>
+
+  <div class="code"><span class="label">POST · 5-IN-1</span><button class="copy">Copy</button>啟動 <i>post-writer-12-types</i> Skill，自動模式。
+
+<b>【我要寫的】</b>
+  類型：___（個人故事 / 客戶見證 / 產品教育 / 反向觀點 / 痛點共鳴）
+  主題：___（一句話描述，例：「3 個月後皮膚有差」、「乳鐵蛋白飯前飯後」）
+  產品：___（產品名 — 不寫則不帶產品；客戶見證型可貼客戶原話）
+
+<b>【你自動讀的素材 — 不用我重貼】</b>
+  · <i>01_個人故事.md</i>（個人故事 / 痛點共鳴用）
+  · <i>04_產品SKU.md</i>（產品教育 / 帶產品時用 — 自動引賣點，不發明療效）
+  · <i>05_品牌視覺規範.md</i>（所有圖套色字風格）
+  · <i>06_品牌語氣指南.md</i>（Always 10 / Never 10）
+  · <i>09_客戶見證庫.md</i>（客戶見證型用 — 自動抓對應原話）
+  · <i>12_個人關鍵詞庫.md</i>（口頭禪自動帶）
+
+<b>【產出 — 一次給齊文 + 圖】</b>
+
+<b>Part A · 文案 3 版本（自動寫進 <i>13_貼文_[類型]_[日期].md</i>）</b>
+  ✓ 短版（300 字）/ 標準（350 字）/ 長版（400 字）
+  ✓ 開頭 30 字畫面感 hook（不要「你是不是也」開頭）
+  ✓ 套 06 語氣 + 12 關鍵詞
+  ✓ 法規護欄：禁字 治療 / 治癒 / 療效 / 100% / 神奇 → 自動替換
+  ✓ 結尾留開放問句
+
+<b>Part B · 自動配圖（從 M01–M32 抓，不要叫我上傳）</b>
+  按類型自動選素材：
+    個人故事 → 封面 1 張（M13/M16/M19 沉思系）+ 內文若帶產品加 1 張（M03-M12）
+    客戶見證 → 1 張角落露臉（M20）+ 客戶截圖框（馬賽克版佔位）
+    產品教育 → 主圖 1 張（M28/M30）+ 輪播 6 格大綱
+    反向觀點 → 封面 1 張（M13/M18 強立場）
+    痛點共鳴 → 場景式 1 張（M14+M27 浴室 / M19+M30 床邊）
+
+  ✓ 你必須先告訴我：
+    「我選了 M16（封面，理由：故事第 3 段是低谷情緒）+ M07（內文，
+     理由：故事第 5 段帶到產品，M07 床邊晨光最像剛開始用的儀式感）」
+  ✓ 我點頭後 → 呼叫 <i>generate_image</i>（如需文字 overlay 用 <i>gpt_image_2</i>，
+    純情境用 <i>nano_banana_pro</i>），參數：
+      image_url = 對照表抓對應 URL（單 ref 或雙 ref）
+      aspect_ratio = 4:5  quality = 1080p  enhance_prompt = false
+      文字 overlay = hook 18 字內，套 05 字體+主色
+  ✓ 4 張變體顯示 → 我選 → 存進對照表（不覆蓋 M01-M32，存成 P01_xxx）
+
+<b>【不滿意】</b>
+  · 文案：「第 2 段太硬，改像跟閨蜜在 LINE 聊天的口吻，其他別動」
+  · 圖：「光太冷重生」「換 M19 當封面重新跑」
+
+開始：問我類型 + 主題。</div>
+
+  <div class="deliver"><span class="ck">✅</span><b>你會得到：</b>3 版本貼文 + 1 張封面（或輪播 6 格）+ 對應素材自動挑好。15 分鐘一篇可發貼文。</div>
+</section>
+
+<!-- ============ SLIDE 18 · 3.3 限動 5 種對照 ============ -->
+<section class="slide">
+  <div class="s-head"><span class="brand">PART 3 · 5 模板</span><span class="pg">18 / 27</span></div>
+  <h2 class="h">3.3　限動 5 種類型對照</h2>
+  <h3 class="sub">頻率高、壓力低的「日常打卡」工具</h3>
+
+  <table>
+    <tr><th>類型</th><th>頻率</th><th>素材自動抓</th><th>互動率</th></tr>
+    <tr><td>① 轉變對比 Before/After</td><td>週 1</td><td>M14+M20（人物前後）/ M02 純產品對比</td><td>★★★</td></tr>
+    <tr><td>② 投票互動</td><td>每 3 天</td><td>M01/M03 模糊背景 + 大標題</td><td>★★★★（演算法最愛）</td></tr>
+    <tr><td>③ 開箱限動連發</td><td>新品上架</td><td>M02 + M12 開箱瞬間，3-5 段連發</td><td>★★★</td></tr>
+    <tr><td>④ 客戶截圖見證</td><td>有見證就發</td><td>M20 角落露臉 + 客戶 LINE 截圖（馬賽克）</td><td>★★★★（信任最強）</td></tr>
+    <tr><td>⑤ 對嘴金句（下一頁專章）</td><td>週 2-3</td><td>M21 + 你 8 秒錄音</td><td>★★★★★（停留率最高）</td></tr>
+  </table>
+
+  <div class="callout"><b>限動的本質：</b>客戶滑得很快，注意力短。對策 = 9:16 + 大字 + 快速資訊密度。下一頁萬用 Prompt 自動套這個原則。</div>
+</section>
+
+<!-- ============ SLIDE 19 · 3.4 限動萬用 Prompt ============ -->
+<section class="slide">
+  <div class="s-head"><span class="brand">PART 3 · 5 模板</span><span class="pg">19 / 27</span></div>
+  <h2 class="h">3.4　限動萬用 Prompt（4 種共用）</h2>
+  <h3 class="sub">類型 ⑤ 對嘴金句下一頁專章。這頁處理 ①②③④。</h3>
+
+  <div class="code"><span class="label">STORY · 4-IN-1</span><button class="copy">Copy</button>啟動 <i>story-stickers-planner</i> Skill。
+
+<b>【我要做的限動】</b>
+  類型：___（轉變對比 / 投票互動 / 開箱連發 / 客戶截圖見證）
+  主題：___（一句話。例：「使用 30 天紀錄」「妳習慣先用哪個？」「新品到貨」「客戶 30 天反饋」）
+  附加（按需）：
+    · 轉變對比 → 時間軸文字（例：「使用 7 天」「日常一週」）
+    · 投票 → A 選項 / B 選項
+    · 客戶截圖 → 客戶原話一句
+
+<b>【你自動讀的素材】</b>
+  · <i>05_品牌視覺規範.md</i>（色字風格）
+  · <i>09_客戶見證庫.md</i>（客戶截圖類自動抓對應原話 + 馬賽克）
+  · 素材庫對照表 M01–M32
+
+<b>【自動配圖規則】</b>
+  ① 轉變對比 → 主素材 M14（before 真實）+ M20（after 自信）/ 純產品則 M02 vs M23
+  ② 投票互動 → M01 或 M03 虛化背景，下半 40% 留白給 IG 投票貼紙
+  ③ 開箱連發 → M02 + M12 為主，產 3-5 段 9:16
+  ④ 客戶截圖 → M20 角落露臉 + 中央留客戶 LINE 截圖框（你產一個馬賽克版佔位）
+
+<b>【MCP 呼叫】</b>
+  · 工具：<i>generate_image</i>
+  · model_id：
+    - 含中文大字標題 → <i>gpt_image_2</i>（中文渲染最強）
+    - 純圖無文字 → <i>nano_banana_pro</i>
+  · image_url：依類型抓對照表（單 ref 或雙 ref）
+  · aspect_ratio：<b>9:16 全部限動標配</b>
+  · quality：1080p
+  · enhance_prompt：false
+
+<b>【產出】</b>
+  ✓ 一次 4 變體
+  ✓ 你先告訴我「我選 M14+M20，理由：⋯」確認後才生
+  ✓ 法規護欄：不可寫「治療」「療效」「改善」 → 中性詞「使用 X 天」「日常 X 週」
+  ✓ 客戶截圖類：客戶名字頭像必須馬賽克（隱私法規）
+
+<b>【不滿意】</b>「第 N 張光太冷 / 字太小 / 對比太重」 → 你只重生那張
+
+開始：問我類型 + 主題。</div>
+
+  <div class="deliver"><span class="ck">✅</span><b>你會得到：</b>1-5 張 9:16 限動圖（依類型）+ 自動套素材庫 + 法規護欄。下載直接上 IG。</div>
+</section>
+
+<!-- ============ SLIDE 20 · 3.5 對嘴金句 ============ -->
+<section class="slide">
+  <div class="s-head"><span class="brand">PART 3 · 5 模板</span><span class="pg">20 / 27</span></div>
+  <h2 class="h">3.5　對嘴金句限動（v13 殺手鐧）</h2>
+  <h3 class="sub">純文字金句已爛大街。你親口唸 8 秒、AI 對嘴 → 互動率 3-5x</h3>
+
+  <ol class="steps">
+    <li>講主題 + 金句（例：「真正昂貴的，是搞清楚自己」5-12 字短句）</li>
+    <li>Claude 給「唸稿提示」（標停頓、重音）→ 你手機唸一遍存成 voice.m4a</li>
+    <li>把錄音檔拖回對話 → Claude 自動產 start_image + 對嘴 → 顯示影片</li>
+  </ol>
+
+  <div class="code"><span class="label">LIPSYNC · 金句 5-8s</span><button class="copy">Copy</button>啟動 <i>lipsync-quote</i> Skill。
+
+<b>【我要做的對嘴金句】</b>
+  金句：___（5-12 字短金句）
+  時長：___（5 / 8 秒）
+  情緒：___（沉思 / 自信 / 溫柔 / 反差）
+  產品出現：___（Y / N — 拿在手中或不出現）
+
+<b>【你的工作流 — 3 階段全自動】</b>
+
+<b>階段 1 · 拆稿 + 給唸稿提示</b>
+  ✓ 標 1 個停頓點（短金句最多 1 處）
+  ✓ 標 1-2 個重音字
+  ✓ 預估真人念完秒數（要符合時長 ±0.5s）
+  ✓ 給我「唸稿提示卡」 — 我手機錄音 App 唸 1 次（最多 3 次選最自然的）
+  ✓ 等我把錄音檔（.m4a / .mp3 / .wav）拖回對話
+
+<b>階段 2 · 上傳錄音 + 產 start_image</b>
+  錄音上傳：
+    · 呼叫 <i>upload_image</i> 變體（或對應 audio upload 工具）拿 audio_url
+  產 start_image：
+    · 工具：<i>generate_image</i>
+    · model_id：
+      - 帶產品 → <i>nano_banana_pro</i>，image_url = M01 + M02
+      - 純人 → <i>soul_2</i> 或 <i>nano_banana_pro</i>，image_url = M01（或直接用 M21）
+    · aspect_ratio：9:16  quality：1080p
+    · 場景對應情緒：
+      沉思 → 窗邊側臉自然光  自信 → 正面看鏡頭
+      溫柔 → 暖光斜射  反差 → 側拍微笑後轉嚴肅
+    · 50/50 規則：iPhone selfie aesthetic + FULL DEPTH OF FIELD
+      + natural daylight + casual handheld
+  ✓ 產 4 變體 → 我選 → 存對照表 LS01_xxx → 進階段 3
+
+<b>階段 3 · 對嘴影片</b>
+  · 工具：<i>generate_speech_video</i>
+  · model_id：<i>kling_2_6_lipsync</i>（短句 + 句尾停頓嘴型最自然）
+  · image_url：階段 2 選定的 start_image URL
+  · audio_url：階段 2 上傳的錄音 URL
+  · aspect_ratio：9:16
+  · duration = 錄音長度
+  · prompt：「主角嘴型自然對到音檔；表情符合金句情緒；輕微 iPhone 手震；保持臉/衣服/產品一致」
+
+<b>【完成 + 不滿意】</b>
+  ✓ 影片直接顯示 → 我下載上 IG
+  ✓ 「嘴型太誇張 / 動作太硬」→ 你只重跑階段 3，不要重產 start_image
+
+<b>【預估成本】</b> ~30-50 credit ≈ NTD 50-80 / 支
+
+開始：問我金句 + 時長 + 情緒。</div>
+
+  <div class="deliver"><span class="ck">✅</span><b>你會得到：</b>1 支 5-8 秒對嘴限動影片，你的臉 + 你的聲音 + 嘴型完美對到。建議週 2-3 則。</div>
+</section>
+
+<!-- ============ SLIDE 21 · 3.6 Reels 短片 ============ -->
+<section class="slide">
+  <div class="s-head"><span class="brand">PART 3 · 5 模板</span><span class="pg">21 / 27</span></div>
+  <h2 class="h">3.6　Reels 對嘴影片（8 / 15 秒）</h2>
+  <h3 class="sub">流程跟金句限動一樣，差別只是更長 + 更完整的故事弧</h3>
+
+  <div class="code"><span class="label">REELS · 短片 8-15s</span><button class="copy">Copy</button>啟動 <i>reels-90s-builder</i> Skill，短片模式。
+
+<b>【我要拍的 Reels】</b>
+  時長：___（8 / 12 / 15 秒選 1）
+  類型：___（個人故事 / 客戶見證 / 反向觀點 / 產品教育 / 痛點共鳴）
+  主題：___（例：「3 個月後皮膚有差」、「我以前都不相信薑黃」）
+  產品出現：___（Y / N）
+
+<b>【階段 1 · 寫 3 版口白讓我選】</b>
+  字數：8 秒 = 18-22 字 / 12 秒 = 28-32 字 / 15 秒 = 35-42 字
+  自動讀：
+    · <i>01_個人故事.md</i>（個人故事 / 痛點共鳴用）
+    · <i>04_產品SKU.md</i>（帶產品時不發明療效）
+    · <i>06_品牌語氣指南.md</i> + <i>12_關鍵詞庫.md</i>
+  套 K10 hook 公式（從 Skill 內建選最配）
+  法規禁字自動替換
+  → 給我 A 短版（純 hook）/ B 標準（hook+過程）/ C 長版（hook+過程+收尾）
+  → 加唸稿提示（停頓 / 重音 / 眼神看向）
+
+<b>【階段 2 · 我錄音 → 拖回對話】</b>
+  ✓ 手機語音備忘錄唸 1 次，存 voice_v1.m4a
+  ✓ 拖回對話講「請出對嘴影片」
+
+<b>【階段 3 · 產 start_image</b>（你自動跑）</b>
+  · 工具：<i>generate_image</i>
+  · model_id：
+    - 帶產品 → <i>nano_banana_pro</i>，image_url = M01 + M02 雙 ref
+    - 純人 → <i>nano_banana_pro</i> 或 <i>soul_2</i>，image_url = M01
+  · aspect_ratio：9:16  quality：1080p  enhance_prompt：false
+  · 場景對應類型：
+    個人故事 → M07 床邊 / M16 窗邊
+    客戶見證 → M20 微笑望鏡頭
+    反向觀點 → M13 雜誌側臉
+    產品教育 → M03 廚房手持
+    痛點共鳴 → M14 鏡前無妝 / M19 側臉剪影
+  · 50/50：iPhone selfie 感 + FULL DEPTH OF FIELD
+  · 4 變體 → 我選 → 進階段 4
+
+<b>【階段 4 · 對嘴】</b>
+  · 工具：<i>generate_speech_video</i>
+  · model_id：<i>kling_2_6_lipsync</i>
+  · image_url：階段 3 選定 URL
+  · audio_url：階段 2 錄音 URL
+  · aspect_ratio：9:16   duration = 錄音長度
+  · prompt：「主角嘴型自然對到音檔；表情符合口白情緒；
+              保持產品/臉/衣服跟 start_image 一致；
+              輕微 iPhone 手震；natural daylight」
+
+<b>【最後一步 · CapCut 字幕】</b>
+  ✓ 我下載影片 → CapCut → 自動字幕 → 套 05 字體 + 主色
+  ✓ 加配樂（CapCut 內建免版稅 30-50% 音量）
+  ✓ 匯出 1080p → 上 IG Reels & TikTok
+
+<b>【預估成本】</b> ~40-60 credit / 支 ≈ NTD 60-100
+
+開始：問我時長 + 類型 + 主題。</div>
+
+  <div class="deliver"><span class="ck">✅</span><b>你會得到：</b>1 支 8-15 秒對嘴 Reels（你的臉 + 真聲音 + 完整故事弧）+ CapCut 上字配樂指引。</div>
+</section>
+
+<!-- ============ SLIDE 22 · 3.7 Reels 90 秒 ============ -->
+<section class="slide">
+  <div class="s-head"><span class="brand">PART 3 · 5 模板</span><span class="pg">22 / 27</span></div>
+  <h2 class="h">3.7　Reels 長片（30 / 60 / 90 秒）</h2>
+  <h3 class="sub">所有對嘴模型 max 15 秒 → 切段 + 並行產 + 自動串接，學員體驗仍是「一次產完」</h3>
+
+  <div class="code"><span class="label">REELS · 90s BUILDER</span><button class="copy">Copy</button>啟動 <i>reels-90s-builder</i> Skill。
+
+<b>【我要拍的長 Reels】</b>
+  時長：___（30 / 60 / 90 秒選 1）
+  類型：___（個人故事 / 客戶見證 / 反向觀點）
+  主題：___
+
+<b>【6 步驟自動工作流 — 我只做步驟 1+2】</b>
+
+<b>步驟 1 · 你寫完整時長腳本</b>
+  · 30s → 切 2 段 × 15s
+  · 60s → 切 4 段 × 15s
+  · 90s → 切 6 段 × 15s
+  · 每段標：時長 / 台詞 / 場景描述 / 情緒 / 重音字
+  · 自動讀 01 / 04 / 06 / 12 維持人格一致
+  · 給我「連續唸完整段」唸稿提示，標每段交界停頓
+
+<b>步驟 2 · 我一次唸完整段錄音</b>
+  ✓ 手機語音備忘錄連續唸 30/60/90 秒
+  ✓ 拖回對話講「跑長片」
+
+<b>步驟 3 · 你 ffmpeg 切音檔</b>
+  · 按腳本切點 → seg1.m4a, seg2.m4a... segN.m4a
+  · 上傳每段拿 audio_url
+
+<b>步驟 4 · 你並行產 N 個 start_image</b>
+  · 工具：<i>generate_image</i>，model_id：<i>nano_banana_pro</i>
+  · image_url 雙 ref（M01 + M02）或單 ref（M01）依場景
+  · 每段不同場景但同 Avatar 同產品同服裝鎖一致
+    例：seg1 廚房 / seg2 浴室 / seg3 梳妝桌 / seg4 客廳 / seg5 戶外 / seg6 床邊
+  · aspect_ratio：9:16  quality：1080p
+  · 並行 ≤ 8 並發避 rate limit（90 秒 = 6 段一次跑完）
+
+<b>步驟 5 · 你並行產 N 個對嘴段</b>
+  · 工具：<i>generate_speech_video</i>，model_id：<i>kling_2_6_lipsync</i>
+  · 每段：image_url = 對應 start_image，audio_url = 對應切好的音檔
+  · duration = 該段音檔長度
+  · 並行送出 ≤ 8 並發
+
+<b>步驟 6 · 你 ffmpeg 串接成片</b>
+  · ffmpeg concat seg1.mp4 + seg2.mp4 + ... = final.mp4
+  · 直接顯示 90 秒成品在對話內
+  · 我下載 → CapCut 加字幕配樂 → 上 IG
+
+<b>【預估成本】</b>
+  · 30s ≈ 100 credit / 60s ≈ 200 credit / 90s ≈ 300 credit
+  ≈ NTD 150-450 / 支（比真人 Reels 拍攝省 90%）
+
+開始：問我時長 + 類型 + 主題。</div>
+
+  <div class="callout warn"><b>限制：</b>① 90 秒以上要切更多段，建議用 CapCut 手動拼　② 每段場景變換能讓影片不單調，但別每段都換衣服（一致性會崩）　③ 進階：可加 Kling 3.0 純動作 hook 段（0-3s）+ 對嘴主體（4-90s）混剪</div>
+</section>
+
+<!-- ============ SLIDE 23 · 3.8 廣告 3 主力 ============ -->
+<section class="slide">
+  <div class="s-head"><span class="brand">PART 3 · 5 模板</span><span class="pg">23 / 27</span></div>
+  <h2 class="h">3.8　影片廣告（3 主力 Preset）</h2>
+  <h3 class="sub">Marketing Studio 9 種 preset 砍成新手練 1 個月夠用的 3 種</h3>
+
+  <table>
+    <tr><th>Preset</th><th>適合</th><th>底層模型</th><th>建議時長</th></tr>
+    <tr><td>① UGC（最常用）</td><td>全品類 / IG Reels / TikTok</td><td>seedance_2_0 + 對嘴</td><td>8-15 秒</td></tr>
+    <tr><td>② Unboxing 開箱</td><td>新品上架 / 限動連發</td><td>seedance_2_0 動作優先</td><td>12 秒</td></tr>
+    <tr><td>③ Hyper Motion</td><td>機能性產品 / 快速吸睛</td><td>seedance_2_0 純 CGI</td><td>8 秒</td></tr>
+  </table>
+
+  <div class="code"><span class="label">AD · 3 PRESETS</span><button class="copy">Copy</button>啟動 <i>marketing-studio-director</i> Skill。
+
+<b>【我要做的廣告】</b>
+  Preset：___（UGC / Unboxing / Hyper Motion）
+  時長：___（建議：UGC 8-15s / Unboxing 12s / Hyper Motion 8s）
+  主台詞（UGC）：___（一句 18-22 字，可選；Unboxing/HM 可不講）
+  特殊要求：___（例：要強調 95% 高濃度 / 要露 logo）
+
+<b>【你自動讀的素材】</b>
+  · M01（人臉）/ M02（產品）/ M03–M22（人物 + 人+產品場景）
+  · M23–M32（純產品形象）
+  · 04_SKU / 05_視覺規範 / 06_語氣
+
+<b>【自動工作流 — 按 preset 路由】</b>
+
+<b>① UGC（真人對鏡頭推薦感）</b>
+  → 走 PART 3.6 Reels 對嘴流程：
+    階段 1 寫口白 → 階段 2 我錄音 → 階段 3 nano_banana_pro 產 start_image
+    （image_url = M01+M02）→ 階段 4 kling_2_6_lipsync 對嘴
+  → start_image 場景優先 M03 廚房手持 / M08 鏡前自拍展示
+
+<b>② Unboxing（自然開箱、不誇張）</b>
+  · 工具：<i>generate_video</i>
+  · model_id：<i>seedance_2_0</i>
+  · image_url：M12（開箱瞬間 start_image）
+  · aspect_ratio：9:16  duration：12s  quality：1080p
+  · prompt：「Same Asian woman from reference, naturally unboxing the
+    package: peeling tape → opening box slowly → looking at each element
+    one by one (curious not exaggerated) → picking up product → real
+    warm smile. iPhone aesthetic, FULL DEPTH OF FIELD, natural daylight,
+    casual handheld, NOT cinematic, NOT studio. CRITICAL: face IDENTICAL
+    to reference, product shape/printed text IDENTICAL.」
+  · 切 3-5 段限動連發
+
+<b>③ Hyper Motion（純產品快剪）</b>
+  · 工具：<i>generate_video</i>
+  · model_id：<i>seedance_2_0</i>
+  · image_url：M02 + M23-M32 自動挑 1 風格圖
+  · aspect_ratio：9:16  duration：8s  quality：1080p
+  · prompt：「Premium product hero shot. Elements assembling sequentially:
+    bottle cap opens → liquid streams out → particles float → product
+    settles in final hero pose. Each cut every 0.8s. Last 2 seconds:
+    sharp clean product close-up + brand logo reveal. CGI quality,
+    no human, [風格從 M23-M32 套色溫]. CRITICAL: product IDENTICAL.」
+
+<b>【完成】</b>
+  ✓ 影片直接顯示在對話內
+  ✓ 我下載 → CapCut 字幕配樂 → FB / IG / TikTok 廣告投放
+  ✓ A/B 測試：同主題跑 3 個 preset，數據比較
+
+<b>【預估成本】</b> 100-200 credit / 支 ≈ NTD 150-300
+
+開始：問我 preset + 時長 + 台詞 + 特殊要求。</div>
+
+  <div class="deliver"><span class="ck">✅</span><b>你會得到：</b>1 支廣告片（UGC / Unboxing / Hyper Motion 任選）。FB Ads 投放可直接用。</div>
+</section>
+
+<!-- ============ SLIDE 24 · PART 4 標題頁 ============ -->
+<section class="slide part-divider">
+  <div class="num">04</div>
+  <h1>驗證打勾 + 卡關自救</h1>
+  <p>不是「聽完就走」 — 用打勾清單核銷你今天的 13 項產出。<br>卡關 3 招處理「Claude 寫得不像我」「沒梗」「對手在拍什麼」。</p>
+</section>
+
+<!-- ============ SLIDE 25 · 4.1 打勾清單 ============ -->
+<section class="slide">
+  <div class="s-head"><span class="brand">PART 4 · 驗證</span><span class="pg">25 / 27</span></div>
+  <h2 class="h">4.1　今天會帶走的 13 項產出（打勾核銷）</h2>
+  <h3 class="sub">不是「聽完」，是「拿到」。每項都對應一個 PART，沒拿到就回去那一頁重跑。</h3>
+
+  <table>
+    <tr><th width="50">#</th><th>產出</th><th>章節</th><th>打勾</th></tr>
+    <tr><td>1</td><td>Claude Project + 70 個 Skill 安裝</td><td>1.1</td><td>☐</td></tr>
+    <tr><td>2</td><td>Higgsfield MCP 連接 + credit 顯示</td><td>1.2</td><td>☐</td></tr>
+    <tr><td>3</td><td>Knowledge 餵料（07/08/09/10/11 等檔）</td><td>1.3</td><td>☐</td></tr>
+    <tr><td>4</td><td>1500 字個人故事 + 12 關鍵詞庫</td><td>1.4</td><td>☐</td></tr>
+    <tr><td>5</td><td>Style Token（05 或 05b 路線擇一）</td><td>1.5 / 1.6</td><td>☐</td></tr>
+    <tr><td>6</td><td>M01 你的正面照 + M02 真實產品照</td><td>2.1</td><td>☐</td></tr>
+    <tr><td>7</td><td>A 組 10 張人+產品場景（M03–M12）</td><td>2.2</td><td>☐</td></tr>
+    <tr><td>8</td><td>B 組 10 張純人物場景（M13–M22）</td><td>2.3</td><td>☐</td></tr>
+    <tr><td>9</td><td>C 組 10 張純產品形象（M23–M32）</td><td>2.4</td><td>☐</td></tr>
+    <tr><td>10</td><td>1 篇完整貼文（5 種任選）+ 自動配圖</td><td>3.2</td><td>☐</td></tr>
+    <tr><td>11</td><td>1-5 張限動圖（4 種任選）</td><td>3.4</td><td>☐</td></tr>
+    <tr><td>12</td><td>1 支對嘴金句限動 5-8 秒</td><td>3.5</td><td>☐</td></tr>
+    <tr><td>13</td><td>1 支對嘴 Reels 8-15 秒（或 90 秒）+ 1 支廣告</td><td>3.6 / 3.7 / 3.8</td><td>☐</td></tr>
+  </table>
+
+  <div class="callout ok"><b>13 項全打勾 = 你回家後可以連發 1 個月內容沒問題。</b><br>沒打勾的項目，回對應章節 Prompt 重貼一次。Claude 會接著上次進度繼續。</div>
+</section>
+
+<!-- ============ SLIDE 26 · 4.2 卡關 3 招 ============ -->
+<section class="slide">
+  <div class="s-head"><span class="brand">PART 4 · 驗證</span><span class="pg">26 / 27</span></div>
+  <h2 class="h">4.2　卡關 3 招自救</h2>
+  <h3 class="sub">最常見的 3 種「我做不出來」狀況 — 一句話 Prompt 解決</h3>
+
+  <h4>狀況 1 ·「Claude 寫的不像我」</h4>
+  <div class="code"><span class="label">FIX · LIKE-ME</span><button class="copy">Copy</button>啟動 <i>like-me-fixer</i> Skill。
+
+我貼一篇 Claude 寫的、我覺得不像我的文案：
+
+___（貼上）
+
+請診斷是哪一種症狀（5 種選 1）並對應修正資料庫缺哪塊：
+  A. 太多書面語 → 12_關鍵詞庫缺口頭禪
+  B. 太多 emoji / 驚嘆號 → 06_語氣指南 Never 沒寫清楚
+  C. 故事細節不對 → 01_個人故事不夠具體
+  D. 賣點亂編 → 04_SKU 缺真實成分
+  E. tone 太溫柔 / 太強硬 → 06 Always 5 條沒寫完
+
+回報：
+  ✓ 確診是哪一種
+  ✓ 該補什麼到哪個檔
+  ✓ 補完後幫我重寫一次驗證</div>
+
+  <h4>狀況 2 ·「我沒梗、不知道今天發什麼」</h4>
+  <div class="code"><span class="label">FIX · NO-IDEA</span><button class="copy">Copy</button>啟動 <i>idea-brainstorm-kcwinwin</i> Skill。
+
+主題：___（一句你最近想的事 / 客戶最近問的問題）
+心情：___（今天的狀態，例：「累但想拍個輕鬆的」）
+
+讀 01_個人故事 + 09_客戶見證 + 11_競品分析。
+給我 5 個切角：
+  ✓ 每個切角配 1 個 Hook（用 K10 hook 公式）
+  ✓ 每個切角配 1 個推薦類型（5 種貼文 / 5 種限動 / Reels 哪個）
+  ✓ 每個切角寫一句「為什麼這個會被滑停」
+  ✓ 排序：最有爆點的放第 1
+
+我選 1 個 → 你直接接到 PART 3.2 貼文 Prompt 跑出來。</div>
+
+  <h4>狀況 3 ·「對手在拍什麼？我要怎麼追？」</h4>
+  <div class="code"><span class="label">FIX · COMPETITOR</span><button class="copy">Copy</button>啟動 <i>competitor-analyst</i> Skill。
+
+我貼 3-5 張競品 IG 爆款貼文 / Reels 截圖。
+
+請完成：
+  ✓ 拆解每張的 hook 公式 / 視覺結構 / 情緒
+  ✓ 找共通點（「都用」「都不用」）
+  ✓ 對照我 11_競品分析.md，標哪個是新發現
+  ✓ 給我 3 個「追風格但保留我品牌差異」的反向工程方向
+  ✓ 每個方向配 1 個可立刻執行的貼文/Reels Prompt
+  ✓ 不要叫我抄，要拆邏輯重建
+
+我選 1 個方向 → 直接接 PART 3.2 / 3.6 跑出來。</div>
+</section>
+
+<!-- ============ SLIDE 27 · 結語 + 30 天 ============ -->
+<section class="slide" style="background:linear-gradient(135deg,#EAF7FC 0%,#FFFFFF 60%)">
+  <div class="s-head"><span class="brand">課後啟動</span><span class="pg">27 / 27</span></div>
+  <h2 class="h" style="margin-top:40px">30 天行動方案 + 一句送你</h2>
+  <h3 class="sub">今天的 13 項是火種，30 天每天 1 個任務把它變肌肉記憶。</h3>
+
+  <div class="code"><span class="label">DAY 1 START</span><button class="copy">Copy</button>啟動 <i>30-day-action-coach</i> Skill。
+
+我今天剛上完 KCWinWin AI 電商內容實戰班，完成課堂上的 13 項產出。
+請啟動 30 天行動方案：
+
+<b>【你的工作】</b>
+  ✓ 每天早上 9:00 給我「今日 1 個任務」（從 5 模板輪流，配發文表）
+  ✓ 我做完打卡 → 你給回饋 + 微調建議
+  ✓ 卡關時自動切換到 4.2 卡關 3 招
+  ✓ 每週日做「本週數據盤點」（IG 觸及 / 互動 / 留言）+ 下週微調
+  ✓ 30 天結束做「畢業驗收」 — 對比第 1 天 vs 第 30 天的內容力
+
+<b>【30 天節奏】</b>
+  Week 1 重信任：3 客戶見證 + 2 個人故事
+  Week 2 重專業：3 產品教育 + 1 反向觀點 + 1 對嘴金句
+  Week 3 重情緒：3 痛點共鳴 + 1 個人故事 + 2 對嘴 Reels
+  Week 4 重轉換：2 客戶見證 + 1 反向觀點 + 1 廣告片 + 月底促銷文
+
+從 Day 1 開始 — 給我今天的任務。</div>
+
+  <h4 style="margin-top:48px;color:var(--mute)">最後一句</h4>
+  <p style="font-size:32px;font-weight:800;line-height:1.4;color:var(--ink);margin:18px 0;letter-spacing:-1px">
+    「妳不是在賣產品，<br>妳是在賣『跟妳買』這個體驗。」
+  </p>
+  <p class="muted">— Elvis · ViralArc AI · 2026</p>
+</section>
+
+</div><!-- /deck -->
+
+<!-- Nav -->
+<div class="nav">
+  <button id="prev">‹</button>
+  <button class="toc-btn" id="tocBtn">目錄</button>
+  <span class="pgnum"><span id="cur">1</span>/<span id="total">27</span></span>
+  <div class="pbar"><i id="pbar"></i></div>
+  <button id="next">›</button>
+</div>
+
+<!-- TOC -->
+<div class="toc" id="toc">
+  <button class="close" id="tocClose">×</button>
+  <h2>AI 電商內容創作實戰班 v13 · 目錄</h2>
+  <ul>
+    <li data-go="1"><span class="pn">01</span>封面</li>
+    <li data-go="2"><span class="pn">02</span>課程地圖</li>
+    <li data-go="3"><span class="pn">03</span>PART 1 · 前置準備</li>
+    <li data-go="4"><span class="pn">04</span>1.1 安裝 Skills</li>
+    <li data-go="5"><span class="pn">05</span>1.2 連 Higgsfield MCP</li>
+    <li data-go="6"><span class="pn">06</span>1.3 餵 Knowledge</li>
+    <li data-go="7"><span class="pn">07</span>1.4 寫個人故事</li>
+    <li data-go="8"><span class="pn">08</span>1.5 風格路線 A · 10 風格挑 1</li>
+    <li data-go="9"><span class="pn">09</span>1.6 風格路線 B · Pinterest 反向</li>
+    <li data-go="10"><span class="pn">10</span>PART 2 · 素材庫地基</li>
+    <li data-go="11"><span class="pn">11</span>2.1 拍 2 張關鍵照</li>
+    <li data-go="12"><span class="pn">12</span>2.2 A 組 · 人+產品 10 張</li>
+    <li data-go="13"><span class="pn">13</span>2.3 B 組 · 純人物 10 張</li>
+    <li data-go="14"><span class="pn">14</span>2.4 C 組 · 純產品 10 張</li>
+    <li data-go="15"><span class="pn">15</span>PART 3 · 5 模板創作</li>
+    <li data-go="16"><span class="pn">16</span>3.1 貼文 5 類型對照</li>
+    <li data-go="17"><span class="pn">17</span>3.2 貼文萬用 Prompt</li>
+    <li data-go="18"><span class="pn">18</span>3.3 限動 5 類型對照</li>
+    <li data-go="19"><span class="pn">19</span>3.4 限動萬用 Prompt</li>
+    <li data-go="20"><span class="pn">20</span>3.5 對嘴金句限動</li>
+    <li data-go="21"><span class="pn">21</span>3.6 Reels 對嘴短片</li>
+    <li data-go="22"><span class="pn">22</span>3.7 Reels 90 秒長片</li>
+    <li data-go="23"><span class="pn">23</span>3.8 影片廣告 3 主力</li>
+    <li data-go="24"><span class="pn">24</span>PART 4 · 驗證打勾</li>
+    <li data-go="25"><span class="pn">25</span>4.1 13 項打勾清單</li>
+    <li data-go="26"><span class="pn">26</span>4.2 卡關 3 招自救</li>
+    <li data-go="27"><span class="pn">27</span>結語 + 30 天行動</li>
+  </ul>
+</div>
+
+<script>
+const slides=document.querySelectorAll('.slide');
+const total=slides.length;
+let cur=0;
+const curEl=document.getElementById('cur');
+const totEl=document.getElementById('total');
+const pbar=document.getElementById('pbar');
+totEl.textContent=total;
+
+function go(n){
+  cur=Math.max(0,Math.min(total-1,n));
+  slides.forEach((s,i)=>s.classList.toggle('active',i===cur));
+  curEl.textContent=cur+1;
+  pbar.style.width=((cur+1)/total*100)+'%';
+  if(location.hash!=='#p'+(cur+1))history.replaceState(null,'','#p'+(cur+1));
+  window.scrollTo({top:0,behavior:'instant'});
+}
+document.getElementById('prev').onclick=()=>go(cur-1);
+document.getElementById('next').onclick=()=>go(cur+1);
+document.addEventListener('keydown',e=>{
+  if(document.getElementById('toc').classList.contains('open')){
+    if(e.key==='Escape')toggleToc(false);return;
+  }
+  if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown')go(cur+1);
+  if(e.key==='ArrowLeft'||e.key==='PageUp')go(cur-1);
+  if(e.key==='Home')go(0);
+  if(e.key==='End')go(total-1);
+  if(e.key==='Escape')toggleToc(true);
+});
+function toggleToc(force){
+  const t=document.getElementById('toc');
+  t.classList.toggle('open',force===undefined?undefined:force);
+}
+document.getElementById('tocBtn').onclick=()=>toggleToc();
+document.getElementById('tocClose').onclick=()=>toggleToc(false);
+document.querySelectorAll('.toc li').forEach(li=>{
+  li.onclick=()=>{go(parseInt(li.dataset.go)-1);toggleToc(false);};
+});
+// Hash deep link
+const hash=location.hash.match(/#p(\d+)/);
+if(hash)go(parseInt(hash[1])-1);
+
+// Copy buttons
+document.querySelectorAll('.code .copy').forEach(b=>{
+  b.onclick=()=>{
+    const code=b.parentElement;
+    const text=code.innerText.replace(/^Copy\s*VERIFY[A-Z\s·\-0-9]*\n?/g,'').replace(/^Copy\s*/,'').trim();
+    navigator.clipboard.writeText(text).then(()=>{
+      const o=b.textContent;b.textContent='✓ Copied';setTimeout(()=>b.textContent=o,1200);
+    });
+  };
+});
+
+// Touch swipe
+let xs=0;
+document.addEventListener('touchstart',e=>xs=e.touches[0].clientX);
+document.addEventListener('touchend',e=>{
+  const dx=e.changedTouches[0].clientX-xs;
+  if(Math.abs(dx)>60)go(cur+(dx<0?1:-1));
+});
+</script>
+</body>
+</html>

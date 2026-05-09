@@ -1,5 +1,9 @@
 # KCWinWin × Elvis AI 電商內容實戰班 — Skills 一鍵安裝包 · v13
 
+> 📖 **線上講義（v13，27 頁分頁式）**：[https://elvislin0723.github.io/kcwinwin-skills/](https://elvislin0723.github.io/kcwinwin-skills/)
+>
+> 任何裝置打開都能看（手機左右滑、電腦 ← → 翻頁、`Esc` 開目錄）。所有 Prompt 都有 Copy 鈕。
+
 > 把 Elvis 的整個 Claude 大腦（**68 個 Skills + 12 份資料庫模板 + 5 份個人品牌工具 + Custom Instructions**）一次裝到你的 Claude，從此不用一個一個拖檔。
 
 > **v13 更新（2026-05-09）**
